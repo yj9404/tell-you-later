@@ -42,10 +42,11 @@ export const letterDeepLink = (fragment: string) => `intoss://tell-you-later/let
 
 /**
  * 출시 전 테스트 번들용 딥링크. intoss://는 출시 후에만 열리므로 콘솔 QR과 같은 테스트 스킴을 쓴다.
+ * 호스트는 앱 이름(콘솔 QR: intoss-private://tell-you-later?_deploymentId=…). 문서 예시의 appsintoss는 자리표시자다.
  * deploymentId는 실행 중인 번들의 값(getAppsInTossGlobals)이다.
  */
 export const testLetterDeepLink = (deploymentId: string, fragment: string) =>
-  `intoss-private://appsintoss?_deploymentId=${deploymentId}&queryParams=${encodeURIComponent(JSON.stringify({ l: fragment }))}`
+  `intoss-private://tell-you-later/letter?_deploymentId=${deploymentId}&queryParams=${encodeURIComponent(JSON.stringify({ l: fragment }))}`
 
 /**
  * 딥링크의 경로·쿼리를 해시 라우트로 바꾼다. 해당 없으면 null.
@@ -63,7 +64,7 @@ export function deepLinkHash(pathname: string, search: string): string | null {
   }
   const path = pathname.replace(/\/+$/, '')
   const letter = params.get('l')
-  // 테스트 스킴(intoss-private://appsintoss?…&queryParams=…)은 경로를 고를 수 없어 l만 보고 편지로 연다.
+  // 테스트 스킴은 쿼리를 queryParams(JSON)로만 넘기므로, queryParams가 있으면 경로와 관계없이 l을 편지로 연다.
   if ((path.endsWith('/letter') || extra) && letter && /^v\d+\.[A-Za-z0-9_-]+$/.test(letter)) return letter
   const id = params.get('id')
   if (path.endsWith('/inbox')) return id && ID.test(id) ? paths.saved(id) : paths.inbox

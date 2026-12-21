@@ -26,7 +26,10 @@ describe('라우트', () => {
   it('테스트 스킴 링크를 만들고 다시 읽는다', () => {
     const url = new URL(testLetterDeepLink('dep-1', 'v1.Ab'))
     expect(url.protocol).toBe('intoss-private:')
-    expect(deepLinkHash('/', url.search)).toBe('v1.Ab')
+    // 콘솔 QR과 같이 호스트가 앱 이름이어야 열린다
+    expect(url.host).toBe('tell-you-later')
+    expect(url.searchParams.get('_deploymentId')).toBe('dep-1')
+    expect(deepLinkHash(url.pathname, url.search)).toBe('v1.Ab')
   })
 
   it('테스트 스킴의 queryParams(JSON)도 읽는다', () => {

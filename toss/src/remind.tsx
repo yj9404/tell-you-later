@@ -131,7 +131,7 @@ async function eventLink(fragment: string): Promise<string> {
   try {
     return await Share.createLink({ path: letterDeepLink(fragment) })
   } catch {
-    return '토스 미니앱 나중에 할게의 편지함에서 열 수 있어요.'
+    return '토스 미니앱 “그날 열리는 편지”의 편지함에서 열 수 있어요.'
   }
 }
 
