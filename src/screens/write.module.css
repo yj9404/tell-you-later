@@ -400,6 +400,8 @@
   text-align: center;
   line-height: 1.6;
   word-break: keep-all;
+  /* 미니앱 문구는 \n으로 줄을 나눈다(웹판 문구에는 \n이 없다). */
+  white-space: pre-line;
 }
 
 .error {

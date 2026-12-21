@@ -41,6 +41,13 @@ export const paths = {
 export const letterDeepLink = (fragment: string) => `intoss://tell-you-later/letter?l=${fragment}`
 
 /**
+ * 출시 전 테스트 번들용 딥링크. intoss://는 출시 후에만 열리므로 콘솔 QR과 같은 테스트 스킴을 쓴다.
+ * deploymentId는 실행 중인 번들의 값(getAppsInTossGlobals)이다.
+ */
+export const testLetterDeepLink = (deploymentId: string, fragment: string) =>
+  `intoss-private://appsintoss?_deploymentId=${deploymentId}&queryParams=${encodeURIComponent(JSON.stringify({ l: fragment }))}`
+
+/**
  * 딥링크의 경로·쿼리를 해시 라우트로 바꾼다. 해당 없으면 null.
  * 테스트 스킴(intoss-private)은 쿼리를 queryParams(JSON)로 넘길 수 있어 그것도 읽는다.
  */
@@ -56,7 +63,8 @@ export function deepLinkHash(pathname: string, search: string): string | null {
   }
   const path = pathname.replace(/\/+$/, '')
   const letter = params.get('l')
-  if (path.endsWith('/letter') && letter && /^v\d+\.[A-Za-z0-9_-]+$/.test(letter)) return letter
+  // 테스트 스킴(intoss-private://appsintoss?…&queryParams=…)은 경로를 고를 수 없어 l만 보고 편지로 연다.
+  if ((path.endsWith('/letter') || extra) && letter && /^v\d+\.[A-Za-z0-9_-]+$/.test(letter)) return letter
   const id = params.get('id')
   if (path.endsWith('/inbox')) return id && ID.test(id) ? paths.saved(id) : paths.inbox
   return null

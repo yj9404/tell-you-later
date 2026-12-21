@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deepLinkHash, letterDeepLink, parse } from './router.ts'
+import { deepLinkHash, letterDeepLink, parse, testLetterDeepLink } from './router.ts'
 
 describe('라우트', () => {
   it('해시를 화면으로 바꾼다', () => {
@@ -21,6 +21,12 @@ describe('라우트', () => {
   it('알림 딥링크를 편지함 해시로 바꾼다', () => {
     expect(deepLinkHash('/inbox', '?id=abcd1234ef')).toBe('/inbox?id=abcd1234ef')
     expect(deepLinkHash('/inbox', '')).toBe('/inbox')
+  })
+
+  it('테스트 스킴 링크를 만들고 다시 읽는다', () => {
+    const url = new URL(testLetterDeepLink('dep-1', 'v1.Ab'))
+    expect(url.protocol).toBe('intoss-private:')
+    expect(deepLinkHash('/', url.search)).toBe('v1.Ab')
   })
 
   it('테스트 스킴의 queryParams(JSON)도 읽는다', () => {

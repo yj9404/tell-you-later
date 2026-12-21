@@ -129,3 +129,64 @@
   word-break: keep-all;
   z-index: 1000;
 }
+
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 900;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sheetTitle {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+  word-break: keep-all;
+}
+
+.sheetPrimary,
+.sheetItem,
+.sheetClose {
+  min-height: 52px;
+  border-radius: 26px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sheetPrimary {
+  border: 0;
+  background: #000000;
+  color: #ffffff;
+}
+
+.sheetItem {
+  border: 2px solid #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+.sheetClose {
+  border: 0;
+  background: transparent;
+  color: #555555;
+  font-weight: 400;
+  font-size: 15px;
+}

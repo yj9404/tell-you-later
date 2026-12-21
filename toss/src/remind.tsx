@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Notification, type NotificationAgreementResult } from '@apps-in-toss/web-framework'
+import { Device, File, Notification, Share, type NotificationAgreementResult } from '@apps-in-toss/web-framework'
+import { androidIntentUrl, eventTitle, googleCalendarUrl, type CalendarEvent } from '../../src/lib/calendar.ts'
 import { longDate } from '../../src/lib/date.ts'
+import { buildIcs } from '../../src/lib/ics.ts'
 import type { UseRemind } from '../../src/platform.ts'
 import { addReminder, API_BASE, removeReminder } from './api.ts'
 import { keepLetter, markRemind, type SavedLetter } from './letters.ts'
+import { letterDeepLink } from './router.ts'
 import s from './toss.module.css'
 
 // 열리는 날 토스 알림. 서버에는 기기에서 만든 id와 여는 시각만 간다(편지 내용·링크는 가지 않는다).
@@ -123,23 +126,110 @@ export function useToast(): [ReactNode, (text: string) => void] {
   return [node, show]
 }
 
-/** 받는 사람 잠김 화면의 버튼(웹판의 '캘린더에 저장' 자리). */
+/** 캘린더 일정 설명에 넣을 링크. 토스 공유 링크를 만들고, 못 만들면 안내 문장만 넣는다. */
+async function eventLink(fragment: string): Promise<string> {
+  try {
+    return await Share.createLink({ path: letterDeepLink(fragment) })
+  } catch {
+    return '토스 미니앱 나중에 할게의 편지함에서 열 수 있어요.'
+  }
+}
+
+type CalendarResult = 'opened' | 'saved' | 'failed'
+
+/** 기기 캘린더에 넣는다. Android는 캘린더 앱의 일정 추가 화면, iOS는 .ics 파일을 저장해 캘린더로 연다. */
+async function addToDeviceCalendar(event: CalendarEvent, uid: string): Promise<CalendarResult> {
+  try {
+    if (Device.os === 'android') {
+      await Device.openURL(androidIntentUrl(event))
+      return 'opened'
+    }
+    if (File.saveBase64.isSupported()) {
+      const ics = buildIcs({ title: event.title, note: '그날 이 링크에서 열어 볼 수 있어요.', unlockAt: event.start, link: event.link, uid })
+      const data = btoa(String.fromCharCode(...new TextEncoder().encode(ics)))
+      await File.saveBase64({ data, fileName: 'letter.ics', mimeType: 'text/calendar' })
+      return 'saved'
+    }
+  } catch (err) {
+    console.warn('캘린더 저장 실패', err)
+  }
+  return addToGoogleCalendar(event)
+}
+
+async function addToGoogleCalendar(event: CalendarEvent): Promise<CalendarResult> {
+  try {
+    await Device.openURL(googleCalendarUrl(event))
+    return 'opened'
+  } catch (err) {
+    console.warn('구글 캘린더 열기 실패', err)
+    return 'failed'
+  }
+}
+
+/**
+ * 받는 사람 잠김 화면의 버튼(웹판의 '캘린더에 저장' 자리).
+ * 누르면 아래에서 고르는 창이 열린다: 토스 알림(준비됐을 때) / 캘린더 앱에 추가 / 구글 캘린더에 추가.
+ * 토스에서 연 편지는 이미 편지함에 들어 있다(TossApp ReceivedLetter).
+ */
 export const useTossRemind: UseRemind = (src) => {
   const [toast, show] = useToast()
+  const [open, setOpen] = useState(false)
   const busy = useRef(false)
-  const onSaveCalendar = () => {
+
+  const run = (fn: () => Promise<string | null>) => {
     if (busy.current) return
     busy.current = true
-    void (async () => {
-      try {
-        const saved = await keepLetter(src.fragment, 'received')
-        if (!saved) return show('링크가 깨져서 편지함에 담지 못했어요')
-        if (!PUSH_READY) return show(`편지함에 담았어요. ${longDate(src.unlockAt)}에 편지함에서 열어 보세요`)
-        show(remindMessage(await requestReminder(saved), src.unlockAt))
-      } finally {
-        busy.current = false
-      }
-    })()
+    setOpen(false)
+    void fn()
+      .then((msg) => msg && show(msg))
+      .finally(() => (busy.current = false))
   }
-  return { onSaveCalendar, overlay: toast }
+
+  const event = async (): Promise<CalendarEvent> => ({
+    title: eventTitle(src.from),
+    start: src.unlockAt,
+    link: await eventLink(src.fragment),
+  })
+
+  const remind = () =>
+    run(async () => {
+      const saved = await keepLetter(src.fragment, 'received')
+      if (!saved) return '링크가 깨져서 알림을 신청할 수 없어요'
+      return remindMessage(await requestReminder(saved), src.unlockAt)
+    })
+  const device = () =>
+    run(async () => {
+      const r = await addToDeviceCalendar(await event(), src.uid)
+      return r === 'saved' ? '캘린더 파일을 저장했어요. 파일을 열면 캘린더에 들어가요' : r === 'failed' ? '캘린더를 열지 못했어요' : null
+    })
+  const google = () =>
+    run(async () => ((await addToGoogleCalendar(await event())) === 'failed' ? '구글 캘린더를 열지 못했어요' : null))
+
+  const overlay = (
+    <>
+      {open && (
+        <div className={s.sheetBackdrop} onClick={() => setOpen(false)}>
+          <div className={s.sheet} role="dialog" aria-label="열리는 날 잊지 않기" onClick={(e) => e.stopPropagation()}>
+            <p className={s.sheetTitle}>{longDate(src.unlockAt)}에 열려요</p>
+            {PUSH_READY && (
+              <button type="button" className={s.sheetPrimary} onClick={remind}>
+                토스 알림 받기
+              </button>
+            )}
+            <button type="button" className={s.sheetItem} onClick={device}>
+              캘린더 앱에 추가
+            </button>
+            <button type="button" className={s.sheetItem} onClick={google}>
+              구글 캘린더에 추가
+            </button>
+            <button type="button" className={s.sheetClose} onClick={() => setOpen(false)}>
+              닫기
+            </button>
+          </div>
+        </div>
+      )}
+      {toast}
+    </>
+  )
+  return { onSaveCalendar: () => setOpen(true), overlay }
 }

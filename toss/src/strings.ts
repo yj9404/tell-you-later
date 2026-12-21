@@ -15,12 +15,12 @@ export function tossStrings(s: Strings, _lang: Lang): Strings {
       lead: '완성된 편지를 보내면, 그날 전에는 누구도 열 수 없어요.',
       teaserTitle: '편지를 열면 바로 보이는 문장',
       submit: '잠그고 편지 만들기',
-      bottomNote: '편지 내용은 서버에 저장되지 않아요. 보낸 편지는 이 기기의 편지함에 남아요.',
+      bottomNote: '편지 내용은 서버에 저장되지 않아요.\n보낸 편지는 편지함에 남아요.',
     },
     broken: {
       ...s.broken,
       lead: '링크가 중간에 잘렸거나 일부가 바뀐 것 같아요. 편지는 링크 안에만 들어 있어서 여기서 되살릴 수 없어요. 보낸 사람에게 다시 받아 주세요.',
     },
-    calendar: { ...s.calendar, save: PUSH_READY ? '열리는 날 알림 받기' : '편지함에 담기' },
+    calendar: { ...s.calendar, save: PUSH_READY ? '열리는 날 알림 받기' : '캘린더에 저장' },
   }
 }
