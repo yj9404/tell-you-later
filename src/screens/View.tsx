@@ -8,6 +8,7 @@ import { openLetter } from '../lib/timelock.ts'
 import { themeByCode, themeFonts, themeLang } from '../themes/registry.ts'
 import type { LetterInfo, LockStatus } from '../themes/types.ts'
 import { useSaveCalendar } from './SaveCalendar.tsx'
+import { usePlatform } from '../platform.ts'
 import type { Prefill } from './Write.tsx'
 import s from './screens.module.css'
 
@@ -126,7 +127,9 @@ function Letter({ letter, fragment, onWrite }: Props & { letter: Letter }) {
     return () => clearInterval(id)
   }, [unlockMs, open, text])
 
-  const calendar = useSaveCalendar({ from: letter.from, unlockAt: info.unlockAt, uid: hash })
+  // 웹판은 캘린더 저장, 미니앱은 토스 알림 신청. 앱이 켜져 있는 동안 바뀌지 않으므로 훅 순서가 일정하다.
+  const useRemind = usePlatform().useRemind ?? useSaveCalendar
+  const calendar = useRemind({ from: letter.from, to: letter.to, unlockAt: info.unlockAt, uid: hash, fragment })
 
   if (text !== null) {
     return (

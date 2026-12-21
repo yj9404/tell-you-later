@@ -9,6 +9,7 @@ import { themeFonts, themesFor } from '../themes/registry.ts'
 import { FullPreview, PreviewPair, type Draft, type Side } from './Preview.tsx'
 import { WhenSheet } from './WhenSheet.tsx'
 import { resolveWhen, tomorrowSameTime, type When } from './when.ts'
+import { usePlatform } from '../platform.ts'
 import s from './write.module.css'
 
 export interface Prefill {
@@ -22,8 +23,6 @@ export interface Created {
   /** 링크 완성 화면에서 열리는 모습을 마지막으로 보여주기 위한 원문. 메모리에만 있다. */
   draft: Draft
 }
-
-const BODY_MAX = 2000
 
 const Chevron = () => (
   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -42,6 +41,8 @@ const Lock = () => (
 export function Write({ prefill, onCreated }: { prefill: Prefill | null; onCreated: (c: Created) => void }) {
   const lang = useLang()
   const t = useStrings()
+  const platform = usePlatform()
+  const BODY_MAX = platform.bodyMax
   // 영어판에서 숨긴 테마는 칩에 나오지 않는다(src/themes/registry.ts).
   const themes = themesFor(lang)
   const [to, setTo] = useState(prefill?.to ?? '')
@@ -111,9 +112,12 @@ export function Write({ prefill, onCreated }: { prefill: Prefill | null; onCreat
           <div className={s.headTop}>
             <img className={s.wordmark} src={t.wordmark.src} alt={t.serviceName} width={t.wordmark.width} height={t.wordmark.height} />
             {/* 다른 언어 쓰기 화면으로. 브라우저 언어로 자동 이동하지 않는다. */}
-            <a className={s.langLink} href={t.otherLang.href} hrefLang={t.otherLang.lang} lang={t.otherLang.lang}>
-              {t.otherLang.label}
-            </a>
+            {platform.writeHeadAction ??
+              (platform.langLink && (
+                <a className={s.langLink} href={t.otherLang.href} hrefLang={t.otherLang.lang} lang={t.otherLang.lang}>
+                  {t.otherLang.label}
+                </a>
+              ))}
           </div>
           <h1 className={s.title}>
             {t.write.title[0]}

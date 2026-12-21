@@ -1,0 +1,131 @@
+/* 미니앱에서만 쓰는 화면 요소. 나머지는 웹판 src/screens/screens.module.css를 그대로 쓴다. */
+
+.headButton {
+  border: 2px solid #000000;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #000000;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.links button {
+  min-height: 44px;
+}
+
+.banner {
+  width: 100%;
+  min-height: 96px;
+  margin-top: 8px;
+}
+
+.empty {
+  margin: 0;
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  border-bottom: 3px solid #000000;
+  padding-bottom: 8px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.itemMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 0;
+  border: 0;
+  background: transparent;
+  color: #000000;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.itemTitle {
+  font-size: 17px;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.itemSub {
+  font-size: 14px;
+  color: #555555;
+  word-break: keep-all;
+}
+
+.chip {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #000000;
+  border-radius: 22px;
+  background: #000000;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip[data-on] {
+  background: #ffffff;
+  color: #000000;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.86);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  z-index: 1000;
+}

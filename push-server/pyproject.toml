@@ -1,0 +1,28 @@
+[project]
+name = "tell-you-later-push"
+version = "0.1.0"
+description = "할 말이 있는데 나중에 할게 미니앱의 열리는 날 알림 서버. 편지 내용은 받지 않는다."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cryptography>=46.0.0",
+    "fastapi>=0.120.0",
+    "httpx>=0.28.1",
+    "psycopg-pool>=3.2.6",
+    "psycopg[binary]>=3.2.10",
+    "pydantic-settings>=2.10.1",
+    "uvicorn[standard]>=0.37.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4.0", "ruff>=0.13.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

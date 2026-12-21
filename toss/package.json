@@ -1,0 +1,24 @@
+{
+  "name": "tell-you-later-toss",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build && ait build",
+    "build:qa": "tsc --noEmit -p tsconfig.json && vite build --mode qa && ait build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "3.13.0"
+  },
+  "devDependencies": {
+    "@apps-in-toss/devtools": "^3.13.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^29.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "description": "토스 미니앱판. 화면 코드는 ../src를 그대로 쓰고, react 등은 루트 node_modules에서 읽는다(루트에서 먼저 npm install)."
+}
