@@ -3,7 +3,7 @@ import { daysBetween, longDate } from '../../../src/lib/date.ts'
 import s from '../../../src/screens/screens.module.css'
 import { BannerAd } from '../ads.tsx'
 import { listLetters, type SavedLetter } from '../letters.ts'
-import { cancelReminder, remindMessage, requestReminder, useToast } from '../remind.tsx'
+import { cancelReminder, PUSH_READY, remindMessage, requestReminder, useToast } from '../remind.tsx'
 import t2 from '../toss.module.css'
 
 /** 편지함. 이 기기에 저장한 받은 편지·보낸 편지. 잠긴 편지는 여는 날이 가까운 순, 열린 편지는 최근 순. */
@@ -53,9 +53,11 @@ export function Inbox({ onOpen, onWrite }: { onOpen: (letter: SavedLetter) => vo
                     {longDate(new Date(l.unlockAt))}에 열려요 · {dday(l.unlockAt, now)}
                   </span>
                 </button>
-                <button type="button" className={t2.chip} data-on={l.remind || undefined} onClick={() => void toggle(l)}>
-                  {l.remind ? '알림 끄기' : '알림 받기'}
-                </button>
+                {(PUSH_READY || l.remind) && (
+                  <button type="button" className={t2.chip} data-on={l.remind || undefined} onClick={() => void toggle(l)}>
+                    {l.remind ? '알림 끄기' : '알림 받기'}
+                  </button>
+                )}
               </li>
             ))}
           </ul>

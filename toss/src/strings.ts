@@ -1,5 +1,6 @@
 import type { Lang } from '../../src/i18n/lang.ts'
 import type { Strings } from '../../src/i18n/ko.ts'
+import { PUSH_READY } from './remind.tsx'
 import wordmark from './wordmark.svg'
 
 // 미니앱에서만 바꾸는 문구. 편지는 토스 공유로 보내고, 캘린더 대신 토스 알림을 쓴다.
@@ -20,6 +21,6 @@ export function tossStrings(s: Strings, _lang: Lang): Strings {
       ...s.broken,
       lead: '링크가 중간에 잘렸거나 일부가 바뀐 것 같아요. 편지는 링크 안에만 들어 있어서 여기서 되살릴 수 없어요. 보낸 사람에게 다시 받아 주세요.',
     },
-    calendar: { ...s.calendar, save: '열리는 날 알림 받기' },
+    calendar: { ...s.calendar, save: PUSH_READY ? '열리는 날 알림 받기' : '편지함에 담기' },
   }
 }

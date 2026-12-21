@@ -10,6 +10,9 @@ import s from './toss.module.css'
 // 순서: 알림 동의(콘솔 동의문이 연결된 템플릿) → 일회용 코드 발급 → 서버 등록 → 편지함에 표시.
 
 const TEMPLATE_CODE = import.meta.env.VITE_PUSH_TEMPLATE_CODE ?? ''
+
+/** 알림 서버·발송 코드가 모두 있어야 알림을 받는다. 없으면 잠김 화면 버튼은 '편지함에 저장'으로 동작한다. */
+export const PUSH_READY = !!(API_BASE && TEMPLATE_CODE)
 /** 여는 시각까지 이보다 적게 남았으면 신청받지 않는다(알림보다 화면에서 열리는 게 빠르다). */
 const MIN_LEAD_MS = 60_000
 
@@ -130,7 +133,8 @@ export const useTossRemind: UseRemind = (src) => {
     void (async () => {
       try {
         const saved = await keepLetter(src.fragment, 'received')
-        if (!saved) return show('링크가 깨져서 알림을 신청할 수 없어요')
+        if (!saved) return show('링크가 깨져서 편지함에 담지 못했어요')
+        if (!PUSH_READY) return show(`편지함에 담았어요. ${longDate(src.unlockAt)}에 편지함에서 열어 보세요`)
         show(remindMessage(await requestReminder(saved), src.unlockAt))
       } finally {
         busy.current = false

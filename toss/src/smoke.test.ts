@@ -38,7 +38,7 @@ describe('미니앱 화면', () => {
   it('받은 편지를 열면 편지함에 남고 알림 버튼이 보인다', async () => {
     const fragment = fakeFragment(Date.now() + 86400_000)
     const root = await render(`#${fragment}`)
-    expect(document.body.innerHTML).toContain('열리는 날 알림 받기')
+    expect(document.body.innerHTML).toContain('편지함에 담기')
     const all = await listLetters()
     expect(all.find((l) => l.fragment === fragment)?.kind).toBe('received')
     root.unmount()
@@ -55,7 +55,6 @@ describe('미니앱 화면', () => {
   it('편지함에 저장한 편지가 목록에 나온다', async () => {
     const root = await render('#/inbox')
     expect(document.body.textContent).toContain('하나의 편지')
-    expect(document.body.textContent).toContain('알림 받기')
     root.unmount()
   })
 })
