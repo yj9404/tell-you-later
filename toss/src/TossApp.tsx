@@ -5,6 +5,7 @@ import { PlatformContext, type Platform } from '../../src/platform.ts'
 import { View } from '../../src/screens/View.tsx'
 import { Write, type Created, type Prefill } from '../../src/screens/Write.tsx'
 import s from '../../src/screens/screens.module.css'
+import { preloadInterstitial, showInterstitialOnce } from './ads.tsx'
 import { useSystemBack } from './backNavigation.ts'
 import { findLetter, keepLetter, type SavedLetter } from './letters.ts'
 import { useTossRemind } from './remind.tsx'
@@ -52,6 +53,14 @@ function Screens() {
   useEffect(() => {
     document.documentElement.lang = 'ko'
     loadFonts(['Noto+Sans+KR:wght@400;700;900'])
+    preloadInterstitial()
+  }, [])
+
+  // 편지를 잠근 직후: 링크 완성 화면으로 넘기고, 화면이 뜬 뒤 전면 광고(이번 실행에서 한 번)를 띄운다.
+  const onCreated = useCallback((c: Created) => {
+    setCreated(c)
+    navigate(paths.done)
+    window.setTimeout(showInterstitialOnce, 400)
   }, [])
 
   const startWriting = useCallback((fill: Prefill | null) => {
@@ -80,9 +89,9 @@ function Screens() {
           />
         )
       }
-      return <Write prefill={prefill} onCreated={(c) => (setCreated(c), navigate(paths.done))} />
+      return <Write prefill={prefill} onCreated={onCreated} />
     case 'write':
-      return <Write prefill={prefill} onCreated={(c) => (setCreated(c), navigate(paths.done))} />
+      return <Write prefill={prefill} onCreated={onCreated} />
   }
 }
 

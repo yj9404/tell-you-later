@@ -58,3 +58,53 @@ export function BannerAd({ className }: { className?: string }) {
   if (!AD_GROUP_ID || failed) return null
   return <div ref={ref} className={className} />
 }
+
+// 전면 광고. 편지를 잠그고 링크 완성 화면으로 넘어갈 때 한 번만 띄운다(앱을 켤 때·끌 때는 정책상 금지).
+// 앱을 켤 때 미리 불러 두고, 링크 완성 화면이 뜬 뒤 보여 준다. 광고가 화면 전환을 막지 않도록
+// 닫힘 이벤트를 기다리지 않는다(Android 토스 5.255.0은 dismissed가 오지 않는다).
+const INTERSTITIAL_ID = import.meta.env.VITE_INTERSTITIAL_AD_GROUP_ID ?? ''
+
+let loaded = false
+let shownThisSession = false
+
+function fullScreenSupported(): boolean {
+  try {
+    return Ads.loadFullScreenAd.isSupported() && Ads.showFullScreenAd.isSupported()
+  } catch {
+    return false
+  }
+}
+
+/** 앱 시작 때 한 번 부른다. 불러 두기만 하고 보여 주지 않는다. */
+export function preloadInterstitial(): void {
+  if (!INTERSTITIAL_ID || loaded || shownThisSession || !fullScreenSupported()) return
+  try {
+    Ads.loadFullScreenAd({
+      options: { adGroupId: INTERSTITIAL_ID },
+      onEvent: (e) => {
+        if (e.type === 'loaded') loaded = true
+      },
+      onError: () => {
+        loaded = false
+      },
+    })
+  } catch {
+    loaded = false
+  }
+}
+
+/** 편지를 만든 직후 링크 완성 화면에서 부른다. 이번 실행에서 처음이고 미리 불러 둔 광고가 있을 때만 보여 준다. */
+export function showInterstitialOnce(): void {
+  if (!INTERSTITIAL_ID || !loaded || shownThisSession) return
+  shownThisSession = true
+  loaded = false
+  try {
+    Ads.showFullScreenAd({
+      options: { adGroupId: INTERSTITIAL_ID },
+      onEvent: () => {},
+      onError: () => {},
+    })
+  } catch {
+    // 광고를 못 띄워도 화면은 그대로 쓴다.
+  }
+}

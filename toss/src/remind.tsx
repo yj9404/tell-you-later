@@ -126,6 +126,12 @@ export function useToast(): [ReactNode, (text: string) => void] {
   return [node, show]
 }
 
+/** "2027년 1월 1일 금요일 15시" → ["2027년 1월 1일 금요일", "15시에 열려요"]. 날짜와 시각 사이에서만 줄을 바꾼다. */
+export function sheetTitleLines(date: string): string[] {
+  const m = /^(.*요일) (.+)$/.exec(date)
+  return m ? [m[1], `${m[2]}에 열려요`] : [`${date}에 열려요`]
+}
+
 /** 캘린더 일정 설명에 넣을 링크. 토스 공유 링크를 만들고, 못 만들면 안내 문장만 넣는다. */
 async function eventLink(fragment: string): Promise<string> {
   try {
@@ -210,7 +216,13 @@ export const useTossRemind: UseRemind = (src) => {
       {open && (
         <div className={s.sheetBackdrop} onClick={() => setOpen(false)}>
           <div className={s.sheet} role="dialog" aria-label="열리는 날 잊지 않기" onClick={(e) => e.stopPropagation()}>
-            <p className={s.sheetTitle}>{longDate(src.unlockAt)}에 열려요</p>
+            <p className={s.sheetTitle}>
+              {sheetTitleLines(longDate(src.unlockAt)).map((line) => (
+                <span key={line} className={s.sheetTitleLine}>
+                  {line}
+                </span>
+              ))}
+            </p>
             {PUSH_READY && (
               <button type="button" className={s.sheetPrimary} onClick={remind}>
                 토스 알림 받기

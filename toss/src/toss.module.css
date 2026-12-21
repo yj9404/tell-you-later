@@ -160,6 +160,10 @@
   word-break: keep-all;
 }
 
+.sheetTitleLine {
+  display: block;
+}
+
 .sheetPrimary,
 .sheetItem,
 .sheetClose {
