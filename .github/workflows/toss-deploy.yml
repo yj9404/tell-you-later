@@ -52,7 +52,7 @@ jobs:
         working-directory: toss
         env:
           VITE_API_BASE_URL: https://push-server-production-c20c2c15.up.railway.app
-          VITE_PUSH_TEMPLATE_CODE: tell-you-later-letter-open
+          VITE_PUSH_TEMPLATE_CODE: tell-you-later-letter-soon
         run: npm run build:qa
 
       - name: 콘솔에 올리기

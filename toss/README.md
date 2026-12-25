@@ -49,8 +49,9 @@ npm run build                # 검수·출시 번들
 
 1. 미니앱 등록(appName `tell-you-later`), mTLS 인증서 발급 → 알림 서버 `TOSS_MTLS_CERT`/`TOSS_MTLS_KEY`.
 2. 푸시알림 → 알림 동의문 만들기(트리거: 편지가 열리는 시각) → 기능성 메시지 만들기, 동의문 연결.
-   - 제목(7자 이내, 명사형) 예: `편지 도착`
-   - 본문(25자 이내, ~요) 예: `기다리던 편지가 지금 열렸어요.`
+   - 알림은 여는 시각 5분 전에 간다(`toss/src/remind.tsx` LEAD_MS). 5분 안에 열리는 편지는 신청을 받지 않는다.
+   - 지금 쓰는 메시지: 제목 `곧 열려요`, 본문 `기다리던 편지가 5분 뒤에 열려요.`, 발송 코드 `tell-you-later-letter-soon`
+     (처음 만든 `tell-you-later-letter-open` 「편지 도착 / 기다리던 편지가 지금 열렸어요.」는 여는 시각에 보내던 때 것)
    - 누르면 열 화면: `intoss://tell-you-later/inbox?id={{id}}` (서버가 context에 `id`를 넣는다)
-   - 발송 코드(`tell-you-later-…`) → 미니앱 `VITE_PUSH_TEMPLATE_CODE`, 서버 `PUSH_TEMPLATE_CODE`
+   - 발송 코드(`tell-you-later-…`) → 미니앱 `VITE_PUSH_TEMPLATE_CODE`, 서버 `PUSH_TEMPLATE_CODE`, 자동 올리기(`.github/workflows/toss-deploy.yml`)
 3. 배너 광고 그룹 → `VITE_BANNER_AD_GROUP_ID`. 2026-12-26부터 자연유입 500명이 넘어야 광고가 나간다(기능성 알림으로 들어온 방문도 자연유입에 든다).
