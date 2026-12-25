@@ -36,6 +36,9 @@ export function Plane({ uid }: GameProps) {
   const [dist, setDist] = useState(0)
   const [wind, setWind] = useState(randWind)
   const [record, setRecord] = useState(false)
+  // 무대 비율에 맞춰 viewBox 너비를 늘린다(높이는 H 고정, 1m 크기도 고정)
+  const [vw, setVw] = useState(W)
+  const stage = useRef<HTMLDivElement>(null)
 
   const plane = useRef<SVGGElement>(null)
   const trail = useRef<SVGPathElement>(null)
@@ -48,6 +51,16 @@ export function Plane({ uid }: GameProps) {
   bestRef.current = best
 
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
+  useEffect(() => {
+    const el = stage.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => {
+      if (el.clientHeight) setVw(Math.max(W, Math.round((el.clientWidth * H) / el.clientHeight)))
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   // 비행기 위치와 기울기(위로 들수록 +)
   const place = (x: number, y: number, deg: number) => {
@@ -147,7 +160,7 @@ export function Plane({ uid }: GameProps) {
         trail.current?.setAttribute('d', pts.join(''))
       }
       if (label.current) {
-        label.current.setAttribute('x', Math.min(px, W - 22).toFixed(1))
+        label.current.setAttribute('x', Math.min(px, vw - 22).toFixed(1))
         label.current.setAttribute('y', Math.max(py - 12, 10).toFixed(1))
         label.current.textContent = `${Math.max(0, x).toFixed(1)}m`
       }
@@ -188,15 +201,15 @@ export function Plane({ uid }: GameProps) {
 
   return (
     <Card title="종이비행기 날리기" side={best ? `최고 ${best}m` : undefined}>
-      <div className={s.stage} {...hold}>
-        <svg className={s.svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <div ref={stage} className={s.stage} {...hold}>
+        <svg className={s.svg} viewBox={`0 0 ${vw} ${H}`} preserveAspectRatio="xMinYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="tyl-air-sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#d9e3f2" />
               <stop offset="1" stopColor="#f3f5f8" />
             </linearGradient>
           </defs>
-          <rect width={W} height={H} fill="url(#tyl-air-sky)" />
+          <rect width={vw} height={H} fill="url(#tyl-air-sky)" />
           <g className={s.clouds} fill="#ffffff">
             <ellipse cx="70" cy="26" rx="18" ry="7" />
             <ellipse cx="82" cy="22" rx="12" ry="7" />
@@ -204,8 +217,8 @@ export function Plane({ uid }: GameProps) {
             <ellipse cx="242" cy="15" rx="10" ry="6" />
           </g>
           {/* 땅과 거리 눈금 */}
-          <rect y={GROUND} width={W} height={H - GROUND} fill="#e3e7ec" />
-          <line x1="0" x2={W} y1={GROUND} y2={GROUND} stroke="#1e3a7b" strokeOpacity="0.35" strokeDasharray="3 4" />
+          <rect y={GROUND} width={vw} height={H - GROUND} fill="#e3e7ec" />
+          <line x1="0" x2={vw} y1={GROUND} y2={GROUND} stroke="#1e3a7b" strokeOpacity="0.35" strokeDasharray="3 4" />
           {[10, 20, 30, 40].map((m) => (
             <g key={m}>
               <line x1={toX(m)} x2={toX(m)} y1={GROUND} y2={GROUND + 4} stroke="#1e3a7b" strokeOpacity="0.5" />
