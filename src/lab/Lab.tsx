@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { LangContext } from '../i18n/index.ts'
+import { DEFAULT_PLATFORM, PlatformContext, type Platform } from '../platform.ts'
 import { loadFonts } from '../lib/fonts.ts'
 import { THEMES, themeFonts } from '../themes/registry.ts'
 import type { LetterInfo } from '../themes/types.ts'
@@ -10,6 +11,13 @@ import { WaitGame } from '../games/games.tsx'
 
 const noop = () => {}
 const UID = 'lab'
+
+// ?bare=1: 테마 칩을 숨기고 토스판 문구로 그린다(스토어 스크린샷용).
+const BARE = new URLSearchParams(location.search).has('bare')
+const BARE_PLATFORM: Platform = {
+  ...DEFAULT_PLATFORM,
+  strings: (s) => ({ ...s, calendar: { ...s.calendar, save: '열리는 날 알림 받기' } }),
+}
 
 const initial = () => {
   const t = new URLSearchParams(location.search).get('t')
@@ -46,7 +54,8 @@ export function Lab() {
 
   return (
     <LangContext.Provider value="ko">
-      <div style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '10px 12px', background: '#191f28', position: 'sticky', top: 0, zIndex: 50 }}>
+      <PlatformContext.Provider value={BARE ? BARE_PLATFORM : DEFAULT_PLATFORM}>
+      {!BARE && <div style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '10px 12px', background: '#191f28', position: 'sticky', top: 0, zIndex: 50 }}>
         {THEMES.map((t) => (
           <button
             key={t.id}
@@ -60,8 +69,9 @@ export function Lab() {
         <button type="button" onClick={reset} style={{ flexShrink: 0, height: 32, padding: '0 12px', border: '1px solid #6b7684', borderRadius: 16, background: 'transparent', color: '#d1d6db', fontFamily: 'inherit', fontSize: 13 }}>
           기록 지우기
         </button>
-      </div>
+      </div>}
       <theme.Locked key={theme.id} letter={letter} now={now} status="waiting" onRetry={noop} onSaveCalendar={noop} onWrite={noop} extra={<WaitGame key={theme.id} themeId={theme.id} uid={UID} />} />
+      </PlatformContext.Provider>
     </LangContext.Provider>
   )
 }
