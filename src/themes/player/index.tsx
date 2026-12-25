@@ -243,9 +243,11 @@ function Locked(p: LockedProps) {
           )}
         </div>
         <div style={st('display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px')}>
-          <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>
-            {g.calendar.save}
-          </button>
+          {p.onSaveCalendar && (
+            <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>
+              {g.calendar.save}
+            </button>
+          )}
           <button type="button" style={st(SOLID)} onClick={p.onWrite} disabled={p.preview}>
             {t.writeOwn}
           </button>

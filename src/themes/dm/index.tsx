@@ -95,12 +95,11 @@ function Locked({ letter, now, status, error, onRetry, onSaveCalendar, onWrite, 
           <button type="button" className={s.gradientButton} onClick={onWrite} disabled={preview}>
             {t.writeOwn}
           </button>
-          <button type="button" aria-label={g.calendar.save} className={s.iconButton} onClick={onSaveCalendar} disabled={preview}>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M3 10h18M8 3v4M16 3v4" />
-            </svg>
-          </button>
+          {onSaveCalendar && (
+            <button type="button" className={s.textButton} onClick={onSaveCalendar} disabled={preview}>
+              {g.calendar.save}
+            </button>
+          )}
         </div>
       </div>
     </div>

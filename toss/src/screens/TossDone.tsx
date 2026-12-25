@@ -6,7 +6,7 @@ import type { Created } from '../../../src/screens/Write.tsx'
 import s from '../../../src/screens/screens.module.css'
 import { BannerAd } from '../ads.tsx'
 import { keepLetter, type SavedLetter } from '../letters.ts'
-import { PUSH_READY, remindMessage, requestReminder, useToast } from '../remind.tsx'
+import { canRemind, remindMessage, requestReminder, useToast } from '../remind.tsx'
 import { letterDeepLink, testLetterDeepLink } from '../router.ts'
 import t2 from '../toss.module.css'
 
@@ -88,7 +88,7 @@ export function TossDone({ created, onPreview, onNew, onInbox }: { created: Crea
       </div>
 
       <div className={s.group10}>
-        {PUSH_READY && (
+        {(saved?.remind || canRemind(created.unlockAt)) && (
           <button type="button" className={s.secondary} onClick={remind} disabled={!saved || saved.remind}>
             {saved?.remind ? '열리는 날 알림을 받아요' : '열리는 날 나도 알림 받기'}
           </button>

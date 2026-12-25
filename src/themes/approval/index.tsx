@@ -118,9 +118,11 @@ function Locked(p: LockedProps) {
       </div>
 
       <div style={st(BUTTONS)}>
-        <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>
-          일정 등록
-        </button>
+        {p.onSaveCalendar && (
+          <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>
+            일정 등록
+          </button>
+        )}
         <button type="button" style={st(SOLID)} onClick={p.onWrite} disabled={p.preview}>
           나도 기안하기
         </button>

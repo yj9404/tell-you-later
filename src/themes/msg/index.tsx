@@ -71,6 +71,8 @@ function Intro({ lines, teaserText }: { lines: string[]; teaserText: string }) {
 
 const PRIMARY =
   'flex-grow:1;height:50px;border:0;border-radius:25px;background:#0B6BF2;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer'
+const TEXT_BUTTON =
+  'height:50px;border:1px solid #C7C7CC;border-radius:25px;background:#FFFFFF;color:#0B6BF2;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer'
 const ICON = 'flex-shrink:0;width:50px;height:50px;border:1px solid #C7C7CC;border-radius:50%;background:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0'
 
 function Locked(p: LockedProps) {
@@ -111,16 +113,15 @@ function Locked(p: LockedProps) {
             <span style={st('font-size:22px;font-weight:800;letter-spacing:-0.5px;font-variant-numeric:tabular-nums')}>{remaining(p, g, t.receiving)}</span>
           </div>
         )}
-        <div style={st('display:flex;gap:8px;align-items:center')}>
+        <div style={st('display:flex;flex-direction:column;gap:8px')}>
           <button type="button" style={st(PRIMARY)} onClick={p.onWrite} disabled={p.preview}>
             {t.writeOwn}
           </button>
-          <button type="button" aria-label={g.calendar.save} style={st(ICON)} onClick={p.onSaveCalendar} disabled={p.preview}>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6BF2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M3 10h18M8 3v4M16 3v4" />
-            </svg>
-          </button>
+          {p.onSaveCalendar && (
+            <button type="button" style={st(TEXT_BUTTON)} onClick={p.onSaveCalendar} disabled={p.preview}>
+              {g.calendar.save}
+            </button>
+          )}
         </div>
       </div>
     </div>

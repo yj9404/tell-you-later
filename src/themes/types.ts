@@ -33,7 +33,8 @@ export interface LockedProps {
   error?: string
   onRetry: () => void
   /** 데스크톱에서는 누른 버튼 옆에 메뉴를 띄우므로 클릭 이벤트를 그대로 넘긴다 */
-  onSaveCalendar: (e: MouseEvent<HTMLElement>) => void
+  /** 없으면 버튼을 그리지 않는다(토스판: 5분 안에 열리는 편지) */
+  onSaveCalendar?: (e: MouseEvent<HTMLElement>) => void
   onWrite: () => void
   /** 쓰기 화면의 미리보기 중. 밖으로 나가는 버튼(나도 쓰기, 캘린더 저장)을 비활성으로 둔다 */
   preview?: boolean

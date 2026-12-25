@@ -16,7 +16,8 @@ export interface RemindSource {
 }
 
 /** 받는 사람 잠김 화면의 '나중에 알려 주기' 버튼. 웹판은 캘린더 저장, 미니앱은 토스 알림 신청이다. */
-export type UseRemind = (src: RemindSource) => { onSaveCalendar: (e: MouseEvent<HTMLElement>) => void; overlay: ReactNode }
+/** onSaveCalendar가 없으면 잠김 화면에 캘린더(알림) 버튼을 그리지 않는다. */
+export type UseRemind = (src: RemindSource) => { onSaveCalendar?: (e: MouseEvent<HTMLElement>) => void; overlay: ReactNode }
 
 export interface Platform {
   /** 본문 최대 글자 수. 미니앱은 공유 링크 길이 때문에 더 짧다 */

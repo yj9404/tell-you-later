@@ -16,15 +16,21 @@ const TEMPLATE_CODE = import.meta.env.VITE_PUSH_TEMPLATE_CODE ?? ''
 
 /** 알림 서버·발송 코드가 모두 있어야 알림을 받는다. 없으면 잠김 화면 버튼은 '편지함에 저장'으로 동작한다. */
 export const PUSH_READY = !!(API_BASE && TEMPLATE_CODE)
-/** 여는 시각까지 이보다 적게 남았으면 신청받지 않는다(알림보다 화면에서 열리는 게 빠르다). */
-const MIN_LEAD_MS = 60_000
+/** 알림은 여는 시각보다 이만큼 먼저 보낸다. 이보다 적게 남았으면 신청받지 않고 버튼도 숨긴다. */
+export const LEAD_MS = 5 * 60_000
+
+/** 지금 이 편지에 토스 알림을 신청할 수 있는지(서버·발송 코드가 있고 여는 시각까지 5분 넘게 남았는지). */
+export const canRemind = (unlockAt: number | Date, now = Date.now()) => PUSH_READY && enoughLead(unlockAt, now)
+
+/** 여는 시각까지 5분 이상 남았는지 */
+export const enoughLead = (unlockAt: number | Date, now = Date.now()) => +unlockAt - now >= LEAD_MS
 
 export type RemindResult = 'ok' | 'already' | 'soon' | 'opened' | 'rejected' | 'update' | 'unavailable' | 'failed'
 
 export function remindMessage(r: RemindResult, at: Date): string {
   switch (r) {
     case 'ok':
-      return `${longDate(at)}에 토스로 알려 드릴게요`
+      return `${longDate(at)}, 열리기 5분 전에 토스로 알려 드릴게요`
     case 'already':
       return '이미 알림을 신청했어요. 편지함에서 끌 수 있어요'
     case 'soon':
@@ -67,7 +73,7 @@ export async function requestReminder(letter: SavedLetter): Promise<RemindResult
   const left = letter.unlockAt - Date.now()
   if (left <= 0) return 'opened'
   if (letter.remind) return 'already'
-  if (left < MIN_LEAD_MS) return 'soon'
+  if (left < LEAD_MS) return 'soon'
   if (!API_BASE || !TEMPLATE_CODE) return 'unavailable'
   try {
     if (!Notification.requestAgreement.isSupported()) return 'update'
@@ -86,7 +92,7 @@ export async function requestReminder(letter: SavedLetter): Promise<RemindResult
   }
   if (agreement === 'agreementRejected') return 'rejected'
   try {
-    await addReminder(letter.id, new Date(letter.unlockAt))
+    await addReminder(letter.id, new Date(letter.unlockAt - LEAD_MS))
   } catch (err) {
     console.warn('알림 등록 실패', err)
     return 'failed'
@@ -243,5 +249,6 @@ export const useTossRemind: UseRemind = (src) => {
       {toast}
     </>
   )
-  return { onSaveCalendar: () => setOpen(true), overlay }
+  // 5분 안에 열리면 알림도 캘린더도 의미가 없으니 버튼을 숨긴다(화면에서 기다리면 열린다).
+  return { onSaveCalendar: !enoughLead(src.unlockAt) ? undefined : () => setOpen(true), overlay }
 }

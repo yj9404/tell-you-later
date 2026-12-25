@@ -117,9 +117,11 @@ function Locked(p: LockedProps) {
         )}
       </div>
       <div style={st(BUTTONS)}>
-        <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>
-          {g.calendar.save}
-        </button>
+        {p.onSaveCalendar && (
+          <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>
+            {g.calendar.save}
+          </button>
+        )}
         <button type="button" style={st(SOLID)} onClick={p.onWrite} disabled={p.preview}>
           {t.writeOwn}
         </button>

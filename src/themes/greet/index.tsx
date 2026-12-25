@@ -94,9 +94,11 @@ function GreetLocked(p: LockedProps) {
         <button type="button" style={st(PRIMARY)} onClick={p.onWrite} disabled={p.preview}>
           {t.writeOwn}
         </button>
-        <button type="button" style={st(SECOND)} onClick={p.onSaveCalendar} disabled={p.preview}>
-          {t.save}
-        </button>
+        {p.onSaveCalendar && (
+          <button type="button" style={st(SECOND)} onClick={p.onSaveCalendar} disabled={p.preview}>
+            {t.save}
+          </button>
+        )}
       </div>
     </div>
   )

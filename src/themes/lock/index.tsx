@@ -89,13 +89,15 @@ function Locked(p: LockedProps) {
         >
           {t.writeOwn}
         </button>
-        <button
-          type="button"
-          style={st('height:44px;border:0;background:transparent;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer')}
-          onClick={p.onSaveCalendar} disabled={p.preview}
-        >
-          {g.calendar.save}
-        </button>
+        {p.onSaveCalendar && (
+          <button
+            type="button"
+            style={st('height:44px;border:0;background:transparent;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer')}
+            onClick={p.onSaveCalendar} disabled={p.preview}
+          >
+            {g.calendar.save}
+          </button>
+        )}
       </div>
     </div>
   )
