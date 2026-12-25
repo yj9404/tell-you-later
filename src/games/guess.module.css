@@ -1,8 +1,8 @@
-/* 잠금화면 비밀번호 맞히기. 위는 잠금화면 배경 같은 패널, 아래는 숫자판 */
+/* 잠금화면 숫자야구. 위는 잠금화면 배경 같은 패널, 아래는 숫자판 */
 .panel {
   position: relative;
   box-sizing: border-box;
-  height: 76px;
+  height: 82px;
   padding: 9px 12px 0;
   border-radius: 14px;
   overflow: hidden;
@@ -59,6 +59,7 @@
 
 .lockOpen {
   animation: lockBounce 0.5s ease-out 0.35s;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
 }
 
 @keyframes unlock {
@@ -72,7 +73,13 @@
   40% { transform: scale(1.18); }
 }
 
-/* 숫자 칸 세 개 */
+/* 자물쇠와 같은 폭. 숫자 칸이 가운데 오게 한다 */
+.balance {
+  flex: none;
+  width: 24px;
+}
+
+/* 숫자 칸 네 개 */
 .slots {
   flex: 1;
   display: flex;
@@ -104,6 +111,16 @@
   border: 1.5px solid rgba(255, 255, 255, 0.7);
 }
 
+/* 다음에 들어갈 칸 */
+.cur {
+  border-color: rgba(255, 255, 255, 0.6);
+  animation: cur 1.1s ease-in-out infinite;
+}
+
+@keyframes cur {
+  50% { border-color: rgba(255, 255, 255, 0.25); }
+}
+
 .filled {
   background: rgba(255, 255, 255, 0.26);
   border-color: rgba(255, 255, 255, 0.5);
@@ -131,108 +148,183 @@
   to { transform: none; opacity: 1; }
 }
 
+/* 틀리면 살짝 흔들린다 */
 .shake {
-  animation: shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  animation: shake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 .shake .slot {
-  animation: wrong 0.5s ease-out;
+  animation: wrong 0.45s ease-out;
 }
 
 @keyframes shake {
-  10%, 90% { transform: translateX(-2px); }
-  20%, 80% { transform: translateX(4px); }
-  30%, 50%, 70% { transform: translateX(-7px); }
-  40%, 60% { transform: translateX(7px); }
+  20%, 80% { transform: translateX(-2px); }
+  35%, 65% { transform: translateX(4px); }
+  50% { transform: translateX(-4px); }
 }
 
 @keyframes wrong {
-  0%, 40% { background: rgba(255, 80, 110, 0.55); border-color: rgba(255, 160, 180, 0.9); }
+  0%, 35% { background: rgba(255, 255, 255, 0.32); border-color: rgba(255, 255, 255, 0.75); }
   100% { background: rgba(255, 255, 255, 0.14); }
 }
 
-.rangeText {
-  flex: none;
-  min-width: 46px;
-  padding: 3px 8px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.18);
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+/* 아래 줄: 결과 기록 또는 안내 */
+.bottom {
+  position: relative;
+  height: 26px;
+  margin-top: 7px;
 }
 
-/* 힌트 한 줄 */
-.hint {
+.idle {
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 18px;
-  margin-top: 6px;
+  justify-content: center;
+  height: 100%;
   font-size: 13px;
   font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
   white-space: nowrap;
   overflow: hidden;
-  animation: hintIn 0.25s ease-out;
+  animation: rise 0.25s ease-out;
 }
 
-@keyframes hintIn {
+@keyframes rise {
   from { transform: translateY(5px); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
 
-.idle { color: rgba(255, 255, 255, 0.85); }
-.up, .down { color: #ffffff; }
-.range { color: #ffd6df; }
-.win { color: #ffffff; font-weight: 800; }
+/* 지난 결과. 최근 것이 왼쪽, 옆으로 밀어 본다 */
+.strip {
+  display: flex;
+  gap: 5px;
+  height: 100%;
+  margin: 0 -12px;
+  padding: 0 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+}
 
-.arrow {
-  width: 13px;
-  height: 13px;
-  color: #ffe14a;
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
   flex: none;
+  box-sizing: border-box;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 3px 0 7px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
 }
 
-.up .arrow,
-.down .arrow {
-  animation: nudge 0.6s ease-in-out 2;
+.chip b {
+  margin-right: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-@keyframes nudge {
-  50% { translate: 0 -2px; }
+.chip em {
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
 }
 
-/* 남은 범위 막대. 패널 아래쪽에 붙는다 */
-.track {
+.strike {
+  background: #3ee6a0;
+  color: #04432a;
+}
+
+.ball {
+  background: #ffd84a;
+  color: #4d3700;
+}
+
+.out {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* 방금 낸 결과는 밝게, 톡 튀어나온다 */
+.latest {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  animation: pop 0.38s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.latest em {
+  animation: pop 0.38s cubic-bezier(0.3, 1.8, 0.5, 1) 0.08s both;
+}
+
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* 같은 숫자를 다시 냈을 때 잠깐 덮는 한 줄 */
+.flash {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 7px;
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.18);
+  inset: 0 -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(60, 50, 200, 0) 0%, rgba(60, 50, 200, 0.92) 18%, rgba(90, 63, 217, 0.92) 82%, rgba(90, 63, 217, 0) 100%);
+  pointer-events: none;
+  animation: rise 0.2s ease-out;
 }
 
-.span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.9);
-  transition: left 0.5s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.5s cubic-bezier(0.3, 1.2, 0.4, 1);
+/* 풀었을 때 아래 줄 */
+.winLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  animation: rise 0.3s ease-out 0.2s both;
 }
 
-.marker {
-  position: absolute;
-  top: -3px;
-  width: 3px;
-  height: 9px;
-  margin-left: -1px;
-  border-radius: 2px;
-  background: #ffe14a;
-  box-shadow: 0 0 6px rgba(255, 225, 74, 0.8);
-  transition: left 0.4s cubic-bezier(0.3, 1.3, 0.4, 1);
+.winLine em {
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.recordBadge {
+  background: #ffd84a;
+  color: #4d3700;
+  animation: pop 0.4s cubic-bezier(0.3, 1.8, 0.5, 1) 0.45s both;
+}
+
+.bestBadge {
+  background: rgba(0, 0, 0, 0.2);
+  color: #ffffff;
 }
 
 /* 풀었을 때 튀는 반짝이 */
@@ -261,9 +353,13 @@
   background: #ffe14a;
 }
 
+.sparkles i:nth-child(4n) {
+  background: #8ff5c8;
+}
+
 @keyframes spark {
   0% { transform: rotate(var(--a)) translateX(10px) scale(1); opacity: 1; }
-  100% { transform: rotate(var(--a)) translateX(64px) scale(0); opacity: 0; }
+  100% { transform: rotate(var(--a)) translateX(78px) scale(0); opacity: 0; }
 }
 
 /* 숫자판: 한 줄에 여섯 개씩 두 줄 */
@@ -330,7 +426,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 8px;
-  animation: hintIn 0.3s ease-out;
+  animation: rise 0.3s ease-out;
 }
 
 .afterText {
@@ -351,6 +447,7 @@
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.1s ease;
 }
 
@@ -358,9 +455,13 @@
   transform: scale(0.97);
 }
 
+.again:focus-visible {
+  outline: 2px solid #5a3fd9;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .shake, .shake .slot, .lockOpen, .won::after, .filled b, .slotWin, .hint, .after, .up .arrow, .down .arrow { animation: none; }
+  .shake, .shake .slot, .cur, .lockOpen, .won::after, .filled b, .slotWin, .idle, .latest, .latest em, .flash, .winLine, .recordBadge, .after { animation: none; }
   .lockOpen .shackle { animation: none; transform: translateY(-4px) rotate(-22deg); }
   .sparkles { display: none; }
-  .span, .marker { transition: none; }
 }

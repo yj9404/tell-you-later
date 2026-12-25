@@ -47,7 +47,7 @@ function Locked({ letter, now, status, error, onRetry, onSaveCalendar, onWrite, 
   const intro = chatIntro(letter, g, t.introMiddle, t.introLast)
   const arrival = t.arrival(letter.unlockAt)
   return (
-    <div className={`tyl-screen ${s.screen}`}>
+    <div className={`tyl-screen ${s.screen} ${s.lockedScreen}`}>
       <Header name={letter.from} status={t.typingUntil(date)} />
 
       <div className={s.lockedBody}>
