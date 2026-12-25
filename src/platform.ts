@@ -30,7 +30,7 @@ export interface Platform {
   strings?: (s: Strings, lang: Lang) => Strings
   useRemind?: UseRemind
   /** 받는 사람 잠김 화면 위에 함께 그릴 요소(미니앱: 기다리는 동안 하는 미니게임) */
-  LockedExtra?: ComponentType<{ uid: string }>
+  LockedExtra?: ComponentType<{ uid: string; themeId: string }>
 }
 
 export const DEFAULT_PLATFORM: Platform = { bodyMax: 2000, langLink: true }

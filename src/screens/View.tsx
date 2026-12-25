@@ -154,7 +154,7 @@ function Letter({ letter, fragment, onWrite }: Props & { letter: Letter }) {
         onRetry={() => void open()}
         onSaveCalendar={calendar.onSaveCalendar}
         onWrite={() => onWrite(null)}
-        extra={LockedExtra && status !== 'error' ? <LockedExtra uid={hash} /> : undefined}
+        extra={LockedExtra && status !== 'error' ? <LockedExtra uid={hash} themeId={theme.id} /> : undefined}
       />
       {calendar.overlay}
     </>
