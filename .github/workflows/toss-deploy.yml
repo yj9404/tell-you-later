@@ -13,7 +13,6 @@ on:
       - 'toss/**'
       - 'package.json'
       - 'package-lock.json'
-      - '.github/workflows/toss-deploy.yml'
   workflow_dispatch:
 
 concurrency:
@@ -62,10 +61,12 @@ jobs:
         working-directory: toss
         env:
           MEMO: ${{ github.event.head_commit.message }}
+          NO_COLOR: '1'
         run: |
           memo="$(printf '%s %s' "${GITHUB_SHA::7}" "$MEMO" | head -c 900)"
           npx ait deploy --location tell-you-later.ait --memo "$memo" | tee deploy.log
-          scheme="$(grep -o 'intoss-private://[^[:space:]]*' deploy.log | head -n 1 || true)"
+          # 출력에 색 코드가 섞여 있으면 지우고 주소만 뽑는다
+          scheme="$(sed 's/\x1b\[[0-9;]*m//g' deploy.log | grep -o 'intoss-private://[^[:space:]]*' | head -n 1 || true)"
           echo "scheme=$scheme" >> "$GITHUB_OUTPUT"
 
       - name: 테스트 주소를 커밋 댓글로 남기기
