@@ -1,0 +1,289 @@
+/* 대기열 새로고침. 예매 대기 화면처럼 큰 순번, 진행 막대, 파란 버튼 */
+.top {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.num {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #191b1f;
+  transition: color 0.3s;
+}
+
+.front {
+  color: #2f54eb;
+}
+
+.odo {
+  display: inline-flex;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 한 자리: 1em 높이 창으로 릴을 들여다본다 */
+.digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.2, 0.85, 0.25, 1.05);
+  will-change: transform;
+}
+
+.reel span {
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+
+.comma {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 줄어든·늘어난 수가 떠오른다 */
+.chips {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  pointer-events: none;
+}
+
+.chip {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: chip 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes chip {
+  0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+  18% { transform: translateY(0) scale(1.08); opacity: 1; }
+  30% { transform: translateY(-2px) scale(1); }
+  75% { opacity: 1; }
+  100% { transform: translateY(-26px) scale(0.95); opacity: 0; }
+}
+
+.chip.good { background: #edf1ff; color: #2f54eb; }
+.chip.bad { background: #fff0f0; color: #f03e3e; }
+.chip.lucky { background: #fff4e0; color: #e67700; }
+
+/* 맨 앞에 닿으면 순번에서 터지는 조각 */
+.party {
+  position: absolute;
+  left: 70px;
+  top: 22px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.party i {
+  position: absolute;
+  left: -4px;
+  top: -2px;
+  width: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2f54eb;
+  animation: party 0.9s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+}
+
+.party i:nth-child(3n) { background: #ffc94d; }
+.party i:nth-child(3n + 1) { background: #7d96ff; }
+
+@keyframes party {
+  0% { transform: rotate(var(--a)) translateX(6px) rotate(0deg); opacity: 1; }
+  100% { transform: rotate(var(--a)) translateX(var(--d)) rotate(200deg); opacity: 0; }
+}
+
+/* 진행 막대: 채워진 부분에 빗금이 흐른다 */
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #eef0f3;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 4px;
+  background-color: #2f54eb;
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 6px, rgba(255, 255, 255, 0) 6px 12px);
+  background-size: 17px 17px;
+  transition: width 0.6s cubic-bezier(0.2, 0.85, 0.25, 1);
+  animation: stripes 0.8s linear infinite;
+}
+
+@keyframes stripes {
+  from { background-position: 0 0; }
+  to { background-position: 17px 0; }
+}
+
+/* 상태 한 줄 */
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.statusText {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  animation: statusIn 0.22s ease-out;
+}
+
+@keyframes statusIn {
+  from { transform: translateY(4px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.statusText.good { color: #2f54eb; }
+.statusText.bad { color: #f03e3e; }
+.statusText.lucky { color: #e67700; }
+.statusText.info { color: #4b5563; }
+
+.spin {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid #d6dbf5;
+  border-top-color: #2f54eb;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.percent {
+  flex: none;
+  font-weight: 700;
+  color: #191b1f;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 버튼 */
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.refresh,
+.outline {
+  flex: 1;
+  height: 46px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s;
+}
+
+.refresh {
+  border: 0;
+  background: #2f54eb;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #1f3cb8;
+}
+
+.refresh:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1f3cb8;
+  background: #2849d6;
+}
+
+.refresh:disabled {
+  background: #8fa3f3;
+  box-shadow: 0 3px 0 #7187e0;
+  cursor: default;
+}
+
+.refresh:focus-visible,
+.outline:focus-visible {
+  outline: 3px solid rgba(47, 84, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.outline {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #191b1f;
+}
+
+.outline:active {
+  transform: scale(0.97);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.btnSpin {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2.4px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  animation: spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel, .icon, .fill { transition: none; }
+  .fill, .statusText { animation: none; }
+  .party { display: none; }
+  .chip { animation: chipFade 0.9s linear forwards; }
+}
+
+@keyframes chipFade {
+  0% { opacity: 0; }
+  15%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}

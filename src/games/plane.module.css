@@ -1,0 +1,142 @@
+/* 항공 봉투: 종이비행기 날리기 */
+.stage {
+  position: relative;
+  height: 124px;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clouds {
+  opacity: 0.9;
+  animation: drift 18s linear infinite alternate;
+}
+
+@keyframes drift {
+  to { transform: translateX(-14px); }
+}
+
+.tick {
+  font-size: 8px;
+  fill: #1e3a7b;
+  fill-opacity: 0.6;
+  text-anchor: middle;
+  font-family: inherit;
+}
+
+.trail {
+  fill: none;
+  stroke: #1e3a7b;
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+
+.dist {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #1e3a7b;
+  text-anchor: middle;
+  font-family: inherit;
+}
+
+.wind {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #1e3a7b;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 20px;
+}
+
+.meterBox {
+  position: relative;
+  flex: 0 0 84px;
+  height: 10px;
+  border-radius: 5px;
+  background: #e5e8eb;
+  overflow: hidden;
+}
+
+/* 가득 찬 구간 표시 */
+.meterBox::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 10%;
+  background: rgba(200, 50, 43, 0.25);
+}
+
+.meter {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #7d93c4, #1e3a7b);
+  border-radius: 5px;
+}
+
+.hot .meter {
+  background: linear-gradient(90deg, #1e3a7b, #c8322b);
+  box-shadow: 0 0 8px rgba(200, 50, 43, 0.6);
+}
+
+.msg {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333d4b;
+}
+
+.btn {
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #1e3a7b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clouds { animation: none; }
+}

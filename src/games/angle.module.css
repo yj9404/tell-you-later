@@ -1,0 +1,356 @@
+/* 군대 보고서: 국방색 벽의 못에 보고서 한 장이 걸려 있다. 아래는 노란 수평계 */
+.stage {
+  position: relative;
+  height: 124px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #646f52 0%, #4e5740 62%, #424a36 100%);
+  touch-action: manipulation;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.readout,
+.streak {
+  position: absolute;
+  top: 8px;
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout {
+  right: 10px;
+  min-width: 34px;
+  text-align: right;
+  background: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  transition: background 0.2s, color 0.2s;
+}
+
+.readoutOk {
+  background: #ffd400;
+  color: #1f2410;
+}
+
+.streak {
+  left: 10px;
+  background: #1414c8;
+  color: #ffffff;
+  animation: chip-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes chip-pop {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+/* 못 */
+.nail {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f3e3a0, #b08d2c 70%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.swing {
+  position: absolute;
+  inset: 0;
+}
+
+/* 보고서. 못(위 8px)을 축으로 흔들린다 */
+.sheet {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 128px;
+  height: 72px;
+  margin-left: -64px;
+  background: #ffffff;
+  transform-origin: 50% -8px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2), 0 8px 14px rgba(0, 0, 0, 0.28);
+  will-change: transform;
+  color: #000000;
+}
+
+.clip {
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 30px;
+  height: 9px;
+  margin-left: -15px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #3a3f33, #22261d);
+}
+
+.head {
+  position: absolute;
+  top: 8px;
+  left: 7px;
+  right: 7px;
+  height: 9px;
+}
+
+.grid,
+.boxes {
+  position: absolute;
+  top: 0;
+  height: 9px;
+  box-sizing: border-box;
+  border: 0.8px solid #000000;
+}
+
+.grid {
+  left: 0;
+  width: 34px;
+  background: linear-gradient(#000000, #000000) center / 100% 0.8px no-repeat, linear-gradient(90deg, #e6e6e6 40%, transparent 40%);
+}
+
+.boxes {
+  right: 0;
+  width: 30px;
+  background: linear-gradient(90deg, transparent 32%, #000000 32% 35%, transparent 35% 65%, #000000 65% 68%, transparent 68%);
+}
+
+.titleBox {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+
+.blue {
+  height: 2px;
+  background: #1f2fbf;
+}
+
+.title {
+  padding: 0 10px;
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.h2 {
+  position: absolute;
+  top: 38px;
+  left: 8px;
+  font-size: 7.5px;
+  font-weight: 900;
+  line-height: 9px;
+  color: #1414c8;
+}
+
+.text,
+.star {
+  position: absolute;
+  border-radius: 1px;
+}
+
+.text {
+  left: 12px;
+  height: 2.5px;
+  background: #9aa0a6;
+}
+
+.star {
+  left: 18px;
+  height: 2px;
+  background: #0a7a2f;
+  opacity: 0.6;
+}
+
+/* 각 잡힘 도장 */
+.seal {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  padding: 0 4px;
+  border: 2px solid #d2161c;
+  border-radius: 2px;
+  color: #d2161c;
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 14px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+  transform: rotate(-12deg);
+  animation: seal-in 0.3s cubic-bezier(0.3, 0, 0.3, 1) 0.12s both;
+}
+
+.sealGold {
+  font-size: 12px;
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3px #d2161c;
+}
+
+@keyframes seal-in {
+  0% { opacity: 0; transform: scale(2.4) rotate(-26deg); }
+  55% { opacity: 1; transform: scale(0.9, 0.84) rotate(-12deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-12deg); }
+}
+
+/* 성공하면 보고서 가운데서 퍼지는 빛살 */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  left: -1.5px;
+  top: -7px;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: #ffd400;
+  animation: ray 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes ray {
+  from { opacity: 1; transform: rotate(var(--a)) translateY(-42px) scaleY(0.3); }
+  to { opacity: 0; transform: rotate(var(--a)) translateY(-66px) scaleY(1); }
+}
+
+/* 수평계 */
+.level {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  z-index: 2;
+  width: 176px;
+  height: 18px;
+  margin-left: -88px;
+  box-sizing: border-box;
+  border: 1.5px solid #1c1f16;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffd23f, #f2b800);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.level::before,
+.level::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: #5b4a12;
+}
+
+.level::before {
+  left: 9px;
+}
+
+.level::after {
+  right: 9px;
+}
+
+.vial {
+  position: relative;
+  width: 112px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 1.5px solid #1c1f16;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #eefab8, #c4df62 55%, #a9c847);
+  overflow: hidden;
+  transition: box-shadow 0.25s;
+}
+
+.levelOk .vial {
+  box-shadow: 0 0 8px 2px rgba(255, 246, 150, 0.95);
+}
+
+.mark {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  margin-left: -14px;
+  box-sizing: border-box;
+  border-left: 1.5px solid rgba(28, 31, 22, 0.7);
+  border-right: 1.5px solid rgba(28, 31, 22, 0.7);
+}
+
+.bubble {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 22px;
+  height: 7px;
+  margin-left: -11px;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 40% 35%, #ffffff 0 30%, rgba(255, 255, 255, 0.75) 60%, rgba(255, 255, 255, 0.45));
+  will-change: transform;
+}
+
+/* 아래 줄 */
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.msg {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #333d4b;
+  word-break: keep-all;
+}
+
+.foot .action {
+  flex: none;
+  min-width: 108px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background: #000000;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  transition: transform 0.06s;
+}
+
+.foot .action:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal,
+  .streak {
+    animation: none;
+  }
+  .burst {
+    display: none;
+  }
+}

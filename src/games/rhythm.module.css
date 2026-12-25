@@ -1,0 +1,314 @@
+/* 플레이어 박자 맞추기. 테마처럼 어두운 화면에 초록 포인트 */
+.stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 118px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #2a2a2a 0%, #121212 70%);
+  color: #ffffff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.6s;
+}
+
+.stage:focus-visible {
+  outline: 2px solid #1db954;
+  outline-offset: 2px;
+}
+
+/* 10콤보부터 화면이 초록으로 달아오른다 */
+.hot {
+  background: radial-gradient(120% 90% at 50% 0%, #1d4a2c 0%, #121212 72%);
+}
+
+/* 배경 이퀄라이저 */
+.eq {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  padding: 0 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.eq span {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #1ed760, rgba(29, 185, 84, 0));
+  transform-origin: 50% 100%;
+  transform: scaleY(0.3);
+  animation: eq 0.8s ease-in-out infinite alternate;
+}
+
+.hot .eq {
+  opacity: 0.34;
+}
+
+@keyframes eq {
+  0% { transform: scaleY(0.18); }
+  50% { transform: scaleY(0.62); }
+  100% { transform: scaleY(0.9); }
+}
+
+.top {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.combo {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.comboNum {
+  display: inline-block;
+  min-width: 16px;
+  font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 30% 80%;
+}
+
+.bump {
+  animation: bump 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes bump {
+  0% { transform: scale(1.5); color: #1ed760; }
+  100% { transform: scale(1); }
+}
+
+.comboLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #b3b3b3;
+}
+
+.speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: rgba(29, 185, 84, 0.16);
+  color: #1ed760;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 점이 오가는 줄. 높이 0인 기준선이고 나머지는 그 위아래로 그린다 */
+.lane {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 74px;
+  height: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.track {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: -3px;
+  height: 6px;
+  border-radius: 3px;
+  background: #3e3e3e;
+}
+
+.zone {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 18px;
+  border-radius: 9px;
+  transform: translate(-50%, -50%);
+  background: rgba(29, 185, 84, 0.22);
+  box-shadow: inset 0 0 0 1.5px rgba(29, 185, 84, 0.8), 0 0 16px rgba(29, 185, 84, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s ease;
+}
+
+.core {
+  height: 100%;
+  min-width: 6px;
+  border-radius: 9px;
+  background: #1db954;
+  box-shadow: 0 0 10px rgba(30, 215, 96, 0.8);
+  transition: width 0.3s ease;
+}
+
+.dotWrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.dot {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16), 0 0 14px rgba(255, 255, 255, 0.75);
+}
+
+/* 움직이는 방향 반대쪽으로 남는 꼬리 */
+.tail {
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 42px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5));
+}
+
+/* 맞혔을 때 튀는 불꽃 */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.spark {
+  position: absolute;
+  left: -4px;
+  top: -1.5px;
+  width: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff;
+  opacity: 0;
+  animation: spark 0.55s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+
+.gold .spark {
+  background: #1ed760;
+  box-shadow: 0 0 6px rgba(30, 215, 96, 0.9);
+}
+
+@keyframes spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(6px) scaleX(1.4); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scaleX(0.3); }
+}
+
+.ring {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 2px solid #1ed760;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring 0.5s ease-out forwards;
+}
+
+@keyframes ring {
+  0% { opacity: 1; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+/* 판정 글씨 */
+.pop {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  font-family: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  opacity: 0;
+  animation: pop 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.5); }
+  18% { opacity: 1; transform: translate(-50%, -2px) scale(1.25); }
+  36% { transform: translate(-50%, -4px) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -16px) scale(1); }
+}
+
+.perfect {
+  color: #1ed760;
+  text-shadow: 0 0 12px rgba(30, 215, 96, 0.7);
+}
+
+.good {
+  color: #ffffff;
+}
+
+.miss {
+  color: #ff6b6b;
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #b3b3b3;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.gone {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq span,
+  .bump {
+    animation: none;
+  }
+  .pop {
+    animation: fade 0.7s forwards;
+  }
+}
+
+@keyframes fade {
+  0%, 70% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}

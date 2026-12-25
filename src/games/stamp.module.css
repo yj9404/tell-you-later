@@ -1,0 +1,356 @@
+/* 결재 공문: 회색 책상 위 공문 한 장. 테마의 명조체와 인주색(#D2232A)을 쓴다 */
+.stage {
+  position: relative;
+  height: 124px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #dadde1;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.paper {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  bottom: -4px;
+  background: #ffffff;
+  box-shadow: 0 2px 0 #b9bec5, 0 1px 6px rgba(0, 0, 0, 0.08);
+  color: #000000;
+  font-family: 'Noto Serif KR', serif;
+}
+
+/* 본문 줄 */
+.paper::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 52px;
+  bottom: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 13px, rgba(0, 0, 0, 0.06) 13px 14px);
+  pointer-events: none;
+}
+
+.docIn {
+  animation: doc-in 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes doc-in {
+  from { opacity: 0; transform: translateX(28px); }
+}
+
+.title {
+  position: absolute;
+  left: 12px;
+  top: 7px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.bar {
+  position: absolute;
+  left: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: #d1d6db;
+}
+
+/* 결재란: 담당 · 과장 · 부장 */
+.table {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: flex;
+  border: 1px solid #000000;
+  background: #ffffff;
+}
+
+.col {
+  width: 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.col + .col {
+  border-left: 1px solid #000000;
+}
+
+.rank {
+  font-size: 9.5px;
+  line-height: 13px;
+  text-align: center;
+  border-bottom: 1px solid #000000;
+  background: #f2f4f6;
+}
+
+.sign {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signNext {
+  animation: next-cell 1.2s ease-in-out infinite;
+}
+
+@keyframes next-cell {
+  0%, 100% { background: rgba(210, 35, 42, 0); }
+  50% { background: rgba(210, 35, 42, 0.1); }
+}
+
+.mini {
+  display: block;
+  mix-blend-mode: multiply;
+  transform: rotate(-8deg);
+  animation: mini-in 0.32s cubic-bezier(0.3, 0, 0.3, 1) 0.14s both;
+}
+
+@keyframes mini-in {
+  0% { opacity: 0; transform: scale(2.4) rotate(-30deg); }
+  55% { opacity: 1; transform: scale(0.88) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+.combo {
+  position: absolute;
+  left: 76px;
+  top: 9px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: #d2232a;
+  color: #ffffff;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 15px;
+  animation: combo-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes combo-pop {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+/* 가운데 표시 */
+.guideTop,
+.guideBottom {
+  position: absolute;
+  left: 50%;
+  margin-left: -5px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.guideTop {
+  top: 48px;
+  border-top: 6px solid #d2232a;
+}
+
+.guideBottom {
+  top: 110px;
+  border-bottom: 6px solid #d2232a;
+}
+
+/* 오가는 날인 칸 */
+.target {
+  position: absolute;
+  left: 50%;
+  top: 56px;
+  width: 50px;
+  height: 50px;
+  margin-left: -25px;
+  box-sizing: border-box;
+  border: 2px dashed #d2232a;
+  border-radius: 6px;
+  background: rgba(210, 35, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition: opacity 0.2s;
+}
+
+.target span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(210, 35, 42, 0.5);
+}
+
+.targetHit {
+  opacity: 0.45;
+}
+
+/* 찍힌 도장 */
+.imp {
+  position: absolute;
+  left: 50%;
+  top: 81px;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.press {
+  transform: rotate(var(--r));
+  animation: press 0.3s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+@keyframes press {
+  0% { opacity: 0; transform: translateY(-12px) scale(1.7) rotate(calc(var(--r) - 12deg)); }
+  40% { opacity: 1; transform: translateY(0) scale(0.9, 0.82) rotate(var(--r)); }
+  65% { transform: scale(1.06, 1.05) rotate(var(--r)); }
+  100% { opacity: 1; transform: scale(1, 1) rotate(var(--r)); }
+}
+
+/* 도장이 내려오며 지는 그림자 */
+.shadow {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  filter: blur(4px);
+  animation: shadow 0.3s ease-in both;
+}
+
+@keyframes shadow {
+  0% { opacity: 0; transform: scale(1.9); }
+  35% { opacity: 0.35; transform: scale(1.05); }
+  50%, 100% { opacity: 0; transform: scale(1); }
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(210, 35, 42, 0.6);
+  animation: ring 0.5s ease-out 0.12s both;
+}
+
+@keyframes ring {
+  from { opacity: 1; transform: scale(0.9); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+
+/* 튄 인주 */
+.dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: #d2232a;
+  animation: splat 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) 0.12s both;
+}
+
+@keyframes splat {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  to { opacity: 0.85; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); }
+}
+
+/* 반려: 흐릿하게 번진 도장 */
+.smear .press {
+  opacity: 0.7;
+  filter: blur(0.35px);
+}
+
+.leave {
+  animation: leave 0.25s ease forwards;
+}
+
+@keyframes leave {
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+/* 결재 완료 */
+.final {
+  position: absolute;
+  left: 10px;
+  top: 60px;
+  z-index: 3;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: rotate(-8deg);
+  animation: final-in 0.34s cubic-bezier(0.3, 0, 0.3, 1) 0.18s both;
+}
+
+.final svg {
+  display: block;
+}
+
+@keyframes final-in {
+  0% { opacity: 0; transform: scale(2.2) rotate(-20deg); }
+  50% { opacity: 1; transform: scale(0.92, 0.86) rotate(-8deg); }
+  75% { transform: scale(1.05) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+/* 아래 줄 */
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.msg {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #333d4b;
+  word-break: keep-all;
+}
+
+.foot .action {
+  flex: none;
+  min-width: 108px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background: #000000;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.06s;
+}
+
+.foot .action:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+.knob {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  box-sizing: border-box;
+  border: 2.5px solid #ff5a5f;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .mini,
+  .final,
+  .docIn,
+  .combo,
+  .signNext,
+  .leave {
+    animation: none;
+  }
+  .shadow,
+  .ring,
+  .dot {
+    display: none;
+  }
+}

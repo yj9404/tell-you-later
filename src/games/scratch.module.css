@@ -1,0 +1,227 @@
+/* 가려진 줄 긁기. 흰 문서 위 검은 마커 막대와 빨간 도장 */
+.stage {
+  position: relative;
+  height: 112px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(180deg, transparent 0 21px, rgba(20, 20, 20, 0.045) 21px 22px);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  color: #141414;
+  touch-action: manipulation;
+}
+
+.meta {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #141414;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 10.5px;
+  color: #6b6b6b;
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  position: absolute;
+  margin: 0;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.3px;
+  word-break: keep-all;
+}
+
+.clear .line {
+  animation: ink 0.6s ease-out;
+}
+
+@keyframes ink {
+  from { color: #6b6b6b; }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.clear .canvas {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+/* 긁을 때 떨어지는 잉크 부스러기 */
+.flakes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  border-radius: 1px;
+  background: #151515;
+  animation: flake 0.6s cubic-bezier(0.4, 0, 0.8, 0.6) forwards;
+}
+
+@keyframes flake {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), 38px) rotate(var(--r)); }
+}
+
+.hint {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+}
+
+.swipe {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #ffffff);
+  animation: swipe 1.3s ease-in-out infinite;
+}
+
+@keyframes swipe {
+  0% { opacity: 0; transform: translateX(-10px); }
+  40% { opacity: 1; }
+  80%, 100% { opacity: 0; transform: translateX(10px); }
+}
+
+/* 다 걷히면 찍히는 도장 */
+.stamp {
+  position: absolute;
+  top: 3px;
+  right: 10px;
+  padding: 2px 9px;
+  border: 2.5px solid #c8322b;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #c8322b;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transform: rotate(-8deg);
+  mix-blend-mode: multiply;
+  animation: stamp 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s both;
+}
+
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(2.4) rotate(-15deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(-7deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+}
+
+.meter {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meterLabel {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a4a4a;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e5e2;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: #c8322b;
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease-out;
+}
+
+.btn {
+  flex: none;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #141414;
+  color: #ffffff;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s, opacity 0.25s;
+}
+
+.btn:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.ready {
+  animation: ready 1.4s ease-out 0.6s infinite;
+}
+
+@keyframes ready {
+  0% { box-shadow: 0 0 0 0 rgba(200, 50, 43, 0.45); }
+  100% { box-shadow: 0 0 0 8px rgba(200, 50, 43, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe,
+  .ready,
+  .clear .line {
+    animation: none;
+  }
+  .stamp {
+    animation: calm 0.2s ease-out both;
+  }
+}
+
+@keyframes calm {
+  from { opacity: 0; }
+}
