@@ -161,7 +161,7 @@ export function Plane({ uid }: GameProps) {
       }
       if (label.current) {
         label.current.setAttribute('x', Math.min(px, vw - 22).toFixed(1))
-        label.current.setAttribute('y', Math.max(py - 12, 10).toFixed(1))
+        label.current.setAttribute('y', Math.max(py - (landed ? 26 : 14), 10).toFixed(1))
         label.current.textContent = `${Math.max(0, x).toFixed(1)}m`
       }
       if (landed && slide <= 0.001) {
@@ -237,9 +237,11 @@ export function Plane({ uid }: GameProps) {
           <path ref={trail} className={s.trail} d="" />
           {/* 종이비행기: 원점이 무게중심, 오른쪽을 본다 */}
           <g ref={plane} transform={`translate(${toX(0)} ${toY(START_H)}) rotate(${-LAUNCH_DEG})`}>
+            <g transform="scale(1.4)">
             <path d="M12 0 L-10 -6 L-4 0 Z" fill="#ffffff" stroke="#1e3a7b" strokeWidth="1" strokeLinejoin="round" />
             <path d="M12 0 L-4 0 L-9 5 Z" fill="#c9d3e3" stroke="#1e3a7b" strokeWidth="1" strokeLinejoin="round" />
             <path d="M12 0 L-10 -6" stroke="#c8322b" strokeWidth="1" />
+            </g>
           </g>
           {(phase === 'flying' || phase === 'landed') && <text ref={label} className={s.dist} />}
         </svg>
