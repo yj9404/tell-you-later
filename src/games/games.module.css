@@ -62,7 +62,7 @@
 }
 
 .btn {
-  flex: 1;
+  flex: none;
   height: 42px;
   border: 0;
   border-radius: 12px;
@@ -73,6 +73,10 @@
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+.row .btn {
+  flex: 1;
 }
 
 .btn:disabled {
