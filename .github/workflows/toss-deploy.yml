@@ -2,6 +2,7 @@
 # 콘솔 API 키는 저장소 비밀값 AIT_API_KEY에 둔다. 없으면 빌드만 하고 올리지 않는다.
 # 테스트 번들(build:qa)은 광고를 항상 테스트 ID로 쓴다(toss/vite.config.ts). 검토용 운영 번들은 여기서 올리지 않는다.
 # 올린 뒤 콘솔이 돌려준 테스트 주소(intoss-private://…)를 커밋 댓글로 남긴다.
+# 코드 변경 없이 다시 올리려면 GitHub Actions 탭에서 이 작업을 골라 Run workflow를 누른다.
 name: 토스 테스트 번들 올리기
 
 on:
