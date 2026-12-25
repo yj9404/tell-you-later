@@ -1,0 +1,81 @@
+# 토스 미니앱 테스트 번들을 빌드해 앱인토스 콘솔에 올린다(ait deploy).
+# 콘솔 API 키는 저장소 비밀값 AIT_API_KEY에 둔다. 없으면 빌드만 하고 올리지 않는다.
+# 테스트 번들(build:qa)은 광고를 항상 테스트 ID로 쓴다(toss/vite.config.ts). 검토용 운영 번들은 여기서 올리지 않는다.
+# 올린 뒤 콘솔이 돌려준 테스트 주소(intoss-private://…)를 커밋 댓글로 남긴다.
+name: 토스 테스트 번들 올리기
+
+on:
+  push:
+    branches: [toss-miniapp]
+    paths:
+      - 'src/**'
+      - 'toss/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/toss-deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: toss-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AIT_API_KEY: ${{ secrets.AIT_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            toss/package-lock.json
+
+      - name: 설치
+        run: |
+          npm ci --no-audit --no-fund
+          npm ci --no-audit --no-fund --prefix toss
+
+      - name: 테스트
+        run: |
+          npx vitest run
+          npm test --prefix toss
+
+      - name: 테스트 번들 빌드
+        working-directory: toss
+        env:
+          VITE_API_BASE_URL: https://push-server-production-c20c2c15.up.railway.app
+          VITE_PUSH_TEMPLATE_CODE: tell-you-later-letter-open
+        run: npm run build:qa
+
+      - name: 콘솔에 올리기
+        if: env.AIT_API_KEY != ''
+        id: deploy
+        working-directory: toss
+        env:
+          MEMO: ${{ github.event.head_commit.message }}
+        run: |
+          memo="$(printf '%s %s' "${GITHUB_SHA::7}" "$MEMO" | head -c 900)"
+          npx ait deploy --location tell-you-later.ait --memo "$memo" | tee deploy.log
+          scheme="$(grep -o 'intoss-private://[^[:space:]]*' deploy.log | head -n 1 || true)"
+          echo "scheme=$scheme" >> "$GITHUB_OUTPUT"
+
+      - name: 테스트 주소를 커밋 댓글로 남기기
+        if: steps.deploy.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHEME: ${{ steps.deploy.outputs.scheme }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/comments" \
+            -f body="토스 테스트 번들을 올렸어요. ${SCHEME:-테스트 주소를 찾지 못했어요. 콘솔에서 확인하세요.}"
+
+      - name: 키 없음 안내
+        if: env.AIT_API_KEY == ''
+        run: echo "::notice::AIT_API_KEY 비밀값이 없어 빌드만 했어요."
