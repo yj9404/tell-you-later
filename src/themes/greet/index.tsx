@@ -90,6 +90,7 @@ function GreetLocked(p: LockedProps) {
         )}
       </div>
 
+      {p.extra}
       <div style={st('display:flex;flex-direction:column;gap:10px;position:relative')}>
         <button type="button" style={st(PRIMARY)} onClick={p.onWrite} disabled={p.preview}>
           {t.writeOwn}

@@ -21,7 +21,7 @@ const STAR = 'margin:0;padding-left:24px;font-size:11.5px;font-weight:500;color:
 const NAME_CELL = `${B};height:30px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap`
 const OUTLINE = `height:54px;border:1.5px solid #FFFFFF;border-radius:2px;background:transparent;color:#FFFFFF;font-family:${FONT};font-size:16px;font-weight:700;cursor:pointer`
 const SOLID = `height:54px;border:0;border-radius:2px;background:#000000;color:#FFFFFF;font-family:${FONT};font-size:16px;font-weight:700;cursor:pointer`
-const BUTTONS = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px'
+const BUTTONS = 'display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px'
 
 const pad2 = (n: number) => String(n).padStart(2, '0')
 /** "'26. 11. 11." */
@@ -155,6 +155,7 @@ function Locked(p: LockedProps) {
         </div>
       </div>
 
+      {p.extra}
       <div style={st(BUTTONS)}>
         {p.onSaveCalendar && (
           <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>

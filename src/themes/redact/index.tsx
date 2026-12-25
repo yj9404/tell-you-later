@@ -14,7 +14,7 @@ const RED = '#C8322B'
 const BLUE = '#1F4FB8'
 const OUTLINE = `height:52px;border:1px solid #9A9A95;border-radius:4px;background:transparent;color:#141414;font-family:${SANS};font-size:15px;font-weight:500;cursor:pointer`
 const SOLID = `height:52px;border:0;border-radius:4px;background:#141414;color:#FFFFFF;font-family:${SANS};font-size:15px;font-weight:500;cursor:pointer`
-const BUTTONS = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px'
+const BUTTONS = 'display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px'
 
 /** 문서 머리: 머리줄, 제목, 작성·수신 */
 function DocHead({ letter, now, released }: { letter: LetterInfo; now: Date; released: boolean }) {
@@ -76,6 +76,7 @@ function Locked(p: LockedProps) {
           </>
         )}
       </div>
+      {p.extra}
       <div style={st(BUTTONS)}>
         {p.onSaveCalendar && (
           <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>

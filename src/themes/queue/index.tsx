@@ -14,7 +14,7 @@ const CARD = 'flex-grow:1;flex-shrink:1;background:#FFFFFF;border-radius:20px;di
 const ROW = 'display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid #EEF0F3;font-size:14px'
 const OUTLINE = 'height:54px;border:1px solid #D1D5DB;border-radius:12px;background:#FFFFFF;color:#191B1F;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer'
 const SOLID = 'height:54px;border:0;border-radius:12px;background:#2F54EB;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer'
-const BUTTONS = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px'
+const BUTTONS = 'display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px'
 
 /** 남은 시간을 세 단위까지: "50일 12시간 54분", "3시간 5분 12초", "4분 12초", "9초" / "50d 12h 54m" */
 const waitText = (g: Strings, sec: number) => g.date.countdown(sec * 1000, 3)
@@ -123,6 +123,7 @@ function Locked(p: LockedProps) {
       >
         {p.status === 'error' ? <LockError {...p} /> : <Note />}
       </QueueCard>
+      {p.extra}
       <div style={st(BUTTONS)}>
         {p.onSaveCalendar && (
           <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>

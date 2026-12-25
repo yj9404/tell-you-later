@@ -12,7 +12,7 @@ const DEFAULT_TINT = '#1F4D3A'
 const SCREEN = `box-sizing:border-box;background:#E4E5E7;color:#1A1A1A;font-family:${SANS};padding:30px 24px 24px;display:flex;flex-direction:column;gap:24px;overflow:hidden`
 const OUTLINE = 'height:54px;border:1px solid #B9BBBF;border-radius:27px;background:transparent;color:#1A1A1A;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer'
 const SOLID = 'height:54px;border:0;border-radius:27px;background:#1A1A1A;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer'
-const BUTTONS = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px'
+const BUTTONS = 'display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px'
 const FOOT = 'display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #C9CBCF;padding-top:14px'
 const FILL = 'position:absolute;top:0;right:0;bottom:0;left:0'
 const BOOK = 'position:relative;width:280px;height:384px;flex-shrink:0'
@@ -116,6 +116,7 @@ function Locked(p: LockedProps) {
           </>
         )}
       </div>
+      {p.extra}
       <div style={st(BUTTONS)}>
         {p.onSaveCalendar && (
           <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>

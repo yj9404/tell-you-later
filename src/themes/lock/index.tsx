@@ -72,6 +72,7 @@ function Locked(p: LockedProps) {
         <p style={st('margin:16px 6px 0;font-size:14px;line-height:1.6')}>{t.hidden(letter.unlockAt, today)}</p>
       </div>
 
+      {p.extra}
       <div style={st('display:flex;flex-direction:column;gap:12px')}>
         <div style={st('padding:0 6px')}>
           <LockError {...p} />
@@ -247,7 +248,7 @@ function Open({ letter, text, autoplay, reducedMotion, onReply, preview }: OpenP
         <span style={st('font-size:15px;color:#6D6D72')}>
           {t.signed(letter.from, letter.createdAt)}
         </span>
-        <div style={st('display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:10px')}>
+        <div style={st('display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:auto;padding-top:10px')}>
           <button
             type="button"
             style={st('height:54px;border:1px solid #BDBDBD;border-radius:27px;background:#FFFFFF;color:#000000;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer')}

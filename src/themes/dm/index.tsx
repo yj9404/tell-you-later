@@ -39,7 +39,7 @@ function TypingDots({ label }: { label: string }) {
   )
 }
 
-function Locked({ letter, now, status, error, onRetry, onSaveCalendar, onWrite, preview }: LockedProps) {
+function Locked({ letter, now, status, error, onRetry, onSaveCalendar, onWrite, extra, preview }: LockedProps) {
   const g = useStrings()
   const t = useThemeStrings(strings)
   const today = new Date(now)
@@ -91,6 +91,7 @@ function Locked({ letter, now, status, error, onRetry, onSaveCalendar, onWrite, 
             <span className={s.countdownValue}>{status === 'opening' ? t.receiving : g.date.countdown(letter.unlockAt.getTime() - now)}</span>
           </div>
         )}
+        {extra}
         <div className={s.actions}>
           <button type="button" className={s.gradientButton} onClick={onWrite} disabled={preview}>
             {t.writeOwn}

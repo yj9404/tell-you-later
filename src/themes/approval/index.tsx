@@ -13,7 +13,7 @@ const FIELDS = 'display:grid;grid-template-columns:72px 1fr;border-top:2px solid
 const SIGN = 'text-align:center;font-size:22px;font-weight:900;letter-spacing:10px'
 const OUTLINE = `height:54px;border:1.5px solid #000000;border-radius:2px;background:#FFFFFF;color:#000000;font-family:${FONT};font-size:16px;font-weight:600;cursor:pointer`
 const SOLID = `height:54px;border:0;border-radius:2px;background:#000000;color:#FFFFFF;font-family:${FONT};font-size:16px;font-weight:600;cursor:pointer`
-const BUTTONS = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px'
+const BUTTONS = 'display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px'
 const HEAD_CELL = 'border-bottom:1px solid #000000;padding:3px 0'
 const CELL = 'height:54px;display:flex;align-items:center;justify-content:center'
 const LABEL = 'font-weight:600'
@@ -117,6 +117,7 @@ function Locked(p: LockedProps) {
         </p>
       </div>
 
+      {p.extra}
       <div style={st(BUTTONS)}>
         {p.onSaveCalendar && (
           <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>

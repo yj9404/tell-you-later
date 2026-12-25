@@ -113,6 +113,7 @@ function Locked(p: LockedProps) {
             <span style={st('font-size:22px;font-weight:800;letter-spacing:-0.5px;font-variant-numeric:tabular-nums')}>{remaining(p, g, t.receiving)}</span>
           </div>
         )}
+        {p.extra}
         <div style={st('display:flex;flex-direction:column;gap:8px')}>
           <button type="button" style={st(PRIMARY)} onClick={p.onWrite} disabled={p.preview}>
             {t.writeOwn}

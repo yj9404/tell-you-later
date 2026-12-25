@@ -128,7 +128,8 @@ function Letter({ letter, fragment, onWrite }: Props & { letter: Letter }) {
   }, [unlockMs, open, text])
 
   // 웹판은 캘린더 저장, 미니앱은 토스 알림 신청. 앱이 켜져 있는 동안 바뀌지 않으므로 훅 순서가 일정하다.
-  const useRemind = usePlatform().useRemind ?? useSaveCalendar
+  const { useRemind: platformRemind, LockedExtra } = usePlatform()
+  const useRemind = platformRemind ?? useSaveCalendar
   const calendar = useRemind({ from: letter.from, to: letter.to, unlockAt: info.unlockAt, uid: hash, fragment })
 
   if (text !== null) {
@@ -153,6 +154,7 @@ function Letter({ letter, fragment, onWrite }: Props & { letter: Letter }) {
         onRetry={() => void open()}
         onSaveCalendar={calendar.onSaveCalendar}
         onWrite={() => onWrite(null)}
+        extra={LockedExtra && status !== 'error' ? <LockedExtra uid={hash} /> : undefined}
       />
       {calendar.overlay}
     </>

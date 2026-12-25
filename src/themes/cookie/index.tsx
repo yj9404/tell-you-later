@@ -48,7 +48,8 @@ function Locked(p: LockedProps) {
         <p style={st('margin:4px 0 0;font-size:14px;font-weight:500;line-height:1.6')}>{t.promise(letter.unlockAt)}</p>
       </div>
 
-      <div style={st('display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px')}>
+      {p.extra}
+      <div style={st('display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px')}>
         {p.onSaveCalendar && (
           <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>
             {g.calendar.save}
@@ -153,7 +154,7 @@ function Open({ letter, text, autoplay, reducedMotion, onReply, preview }: OpenP
         </div>
       </div>
 
-      <div style={st('display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px')}>
+      <div style={st('display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px')}>
         <button type="button" style={st(OUTLINE)} onClick={done ? replay : skip}>
           {done ? t.crackAgain : g.locked.showAll}
         </button>

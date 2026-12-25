@@ -1,4 +1,4 @@
-import type { ComponentType, MouseEvent } from 'react'
+import type { ComponentType, MouseEvent, ReactNode } from 'react'
 import type { Lang } from '../i18n/lang.ts'
 
 export interface Tint {
@@ -36,6 +36,8 @@ export interface LockedProps {
   /** 없으면 버튼을 그리지 않는다(토스판: 5분 안에 열리는 편지) */
   onSaveCalendar?: (e: MouseEvent<HTMLElement>) => void
   onWrite: () => void
+  /** 버튼 위에 함께 그릴 요소(토스판: 기다리는 동안 하는 미니게임) */
+  extra?: ReactNode
   /** 쓰기 화면의 미리보기 중. 밖으로 나가는 버튼(나도 쓰기, 캘린더 저장)을 비활성으로 둔다 */
   preview?: boolean
 }

@@ -15,7 +15,7 @@ const SCREEN = `box-sizing:border-box;background:#E3E7EC;color:${NAVY};font-fami
 const STRIPES = 'repeating-linear-gradient(135deg,#C8322B 0 12px,transparent 12px 22px,#1E3A7B 22px 34px,transparent 34px 44px)'
 const OUTLINE = `height:52px;border:1px solid ${NAVY};border-radius:6px;background:transparent;color:${NAVY};font-family:inherit;font-size:15px;cursor:pointer`
 const SOLID = `height:52px;border:0;border-radius:6px;background:${NAVY};color:#FFFFFF;font-family:inherit;font-size:15px;cursor:pointer`
-const BUTTONS = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px'
+const BUTTONS = 'display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px'
 
 /** 톱니 테두리 우표: 여는 날짜 */
 function Stamp({ at, small }: { at: Date; small?: boolean }) {
@@ -128,6 +128,7 @@ function Locked(p: LockedProps) {
           </>
         )}
       </div>
+      {p.extra}
       <div style={st(BUTTONS)}>
         {p.onSaveCalendar && (
           <button type="button" style={st(OUTLINE)} onClick={p.onSaveCalendar} disabled={p.preview}>

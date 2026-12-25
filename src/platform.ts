@@ -1,7 +1,7 @@
 // 웹판과 토스 미니앱(toss/)이 같은 화면 코드를 쓰면서 다르게 동작해야 하는 부분.
 // 웹판은 기본값(DEFAULT_PLATFORM)을 쓰고, 미니앱은 toss/src에서 PlatformContext로 바꿔 넣는다.
 // 미니앱에서 쓰는 SDK(@apps-in-toss/web-framework)는 웹판 번들에 들어오지 않게 여기서 import하지 않는다.
-import { createContext, useContext, type MouseEvent, type ReactNode } from 'react'
+import { createContext, useContext, type ComponentType, type MouseEvent, type ReactNode } from 'react'
 import type { Lang } from './i18n/lang.ts'
 import type { Strings } from './i18n/ko.ts'
 
@@ -29,6 +29,8 @@ export interface Platform {
   /** 화면 문구 덮어쓰기 */
   strings?: (s: Strings, lang: Lang) => Strings
   useRemind?: UseRemind
+  /** 받는 사람 잠김 화면 위에 함께 그릴 요소(미니앱: 기다리는 동안 하는 미니게임) */
+  LockedExtra?: ComponentType<{ uid: string }>
 }
 
 export const DEFAULT_PLATFORM: Platform = { bodyMax: 2000, langLink: true }

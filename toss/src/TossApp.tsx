@@ -12,6 +12,7 @@ import { useTossRemind } from './remind.tsx'
 import { navigate, paths, replaceRoute, useRoute } from './router.ts'
 import { Inbox } from './screens/Inbox.tsx'
 import { TossDone } from './screens/TossDone.tsx'
+import { Knock } from './Knock.tsx'
 import { tossStrings } from './strings.ts'
 import t2 from './toss.module.css'
 
@@ -26,6 +27,7 @@ export function TossApp() {
       langLink: false,
       strings: tossStrings,
       useRemind: useTossRemind,
+      LockedExtra: Knock,
       writeHeadAction: (
         <button type="button" className={t2.headButton} onClick={() => navigate(paths.inbox)}>
           편지함
